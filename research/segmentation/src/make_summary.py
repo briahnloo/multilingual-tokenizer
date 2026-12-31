@@ -21,6 +21,7 @@ if mass:
         excess = (m["new_invalid"] / wrong - new_share) if wrong and new_share else None
         rows = d.get("rows", "")
         trained = ("initialization" if rows == "initialization" else
+                   "distilled input, then output rows trained (E16)" if "then_output" in rows else
                    "distilled (E14)" if "distill" in rows else "trained, 205K tokens")
         trained += f", {d.get('passages', 40)} passages"
         fmt = lambda x: "–" if x is None else f"{x:.3f}"
@@ -68,6 +69,32 @@ if withpp:
         d = json.loads(f.read_text()); pp = d["per_passage"]
         cell = lambda k: "{:+.3f} [{:+.3f}, {:+.3f}]".format(*boot(pp, k))
         out.append(f"| `{f.name}` | {len(pp)} | {cell('nll_canonical')} | {cell('nll_original')} | {cell('nll_two_path')} |")
+    out.append("")
+
+PAIRS = [("E16_mass_hye_distilled_then_output_120p.json", "E15_mass_hye_untied_trained205k_120p.json"),
+         ("E16_mass_hye_distilled_then_output_120p.json", "E15_mass_hye_tied_trained205k_120p.json"),
+         ("E15_mass_hye_untied_trained205k_120p.json", "E15_mass_hye_tied_trained205k_120p.json")]
+
+
+def paired(pa, pb, key, n=2000, seed=0):
+    """Passage bootstrap of bpb(A) - bpb(B) on the same passages."""
+    import random
+    rng, LN2 = random.Random(seed), 0.6931471805599453
+    idx = range(len(pa))
+    gap = lambda I: (sum(pa[i][key] for i in I) - sum(pb[i][key] for i in I)) / LN2 / sum(pa[i]["bytes"] for i in I)
+    draws = sorted(gap([rng.randrange(len(pa)) for _ in idx]) for _ in range(n))
+    return gap(list(idx)), draws[int(0.025 * n)], draws[int(0.975 * n)]
+
+
+rows_p = [(a_, b_) for a_, b_ in PAIRS if (R / a_).exists() and (R / b_).exists()]
+if rows_p:
+    out += ["## Paired comparisons between trained arms (same 120 passages)", "",
+            "bpb(A) − bpb(B) with a 95% paired bootstrap interval; negative means A is better.", "",
+            "| A | B | Canonical | Two-path |", "| --- | --- | --- | --- |"]
+    for a_, b_ in rows_p:
+        pa, pb = json.loads((R / a_).read_text())["per_passage"], json.loads((R / b_).read_text())["per_passage"]
+        cell = lambda k: "{:+.3f} [{:+.3f}, {:+.3f}]".format(*paired(pa, pb, k))
+        out.append(f"| `{a_}` | `{b_}` | {cell('nll_canonical')} | {cell('nll_two_path')} |")
     out.append("")
 
 probe = sorted(R.glob("E*_probe_*.json"))

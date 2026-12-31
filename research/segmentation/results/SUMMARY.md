@@ -26,6 +26,7 @@ bpb = bits per byte. *Two-path* = log(p canonical + p original), a lower bound o
 | `E15_mass_hye_tied_init_120p.json` | hye_Armn | tied | initialization, 120 passages | 1.806 | 3.159 | 1.806 | 1.252 | 0.0018 | 96.9% | +15.6% |
 | `E15_mass_hye_tied_trained205k_120p.json` | hye_Armn | tied | trained, 205K tokens, 120 passages | 1.490 | 1.649 | 1.483 | 1.252 | 0.0248 | 67.2% | -10.6% |
 | `E15_mass_hye_untied_trained205k_120p.json` | hye_Armn | hewitt | trained, 205K tokens, 120 passages | 1.609 | 1.348 | 1.348 | 1.252 | 0.0168 | 68.7% | -9.8% |
+| `E16_mass_hye_distilled_then_output_120p.json` | hye_Armn | hewitt | distilled input, then output rows trained (E16), 120 passages | 1.630 | 1.384 | 1.382 | 1.252 | 0.0166 | 70.6% | -1.5% |
 
 ## Belebele by answer letter (Armenian, first 200 questions)
 
@@ -35,6 +36,7 @@ bpb = bits per byte. *Two-path* = log(p canonical + p original), a lower bound o
 | `E12_letter_hye_tied_trained205k.json` | tied | 19.0% | 4% / 19% / 10% / 66% | 0.855 |
 | `E12_letter_hye_untied_trained205k.json` | hewitt | 19.5% | 2% / 30% / 6% / 62% | 0.773 |
 | `E14_letter_hye_distilled.json` | hewitt | 26.5% | 7% / 32% / 8% / 53% | 0.845 |
+| `E16_letter_hye_distilled_then_output.json` | hewitt | 26.5% | 7% / 32% / 8% / 53% | 0.845 |
 
 ## Belebele length bias (team's 900-question files, Armenian)
 
@@ -60,6 +62,17 @@ Each cell: bpb of the arm minus stock bpb on the same passages [2.5%, 97.5%], 2,
 | `E15_mass_hye_tied_init_120p.json` | 120 | +0.554 [+0.524, +0.587] | +1.907 [+1.879, +1.936] | +0.554 [+0.524, +0.587] |
 | `E15_mass_hye_tied_trained205k_120p.json` | 120 | +0.238 [+0.221, +0.256] | +0.398 [+0.391, +0.404] | +0.231 [+0.215, +0.246] |
 | `E15_mass_hye_untied_trained205k_120p.json` | 120 | +0.357 [+0.336, +0.379] | +0.097 [+0.091, +0.103] | +0.096 [+0.091, +0.102] |
+| `E16_mass_hye_distilled_then_output_120p.json` | 120 | +0.378 [+0.357, +0.400] | +0.132 [+0.125, +0.139] | +0.131 [+0.124, +0.137] |
+
+## Paired comparisons between trained arms (same 120 passages)
+
+bpb(A) − bpb(B) with a 95% paired bootstrap interval; negative means A is better.
+
+| A | B | Canonical | Two-path |
+| --- | --- | --- | --- |
+| `E16_mass_hye_distilled_then_output_120p.json` | `E15_mass_hye_untied_trained205k_120p.json` | +0.021 [+0.014, +0.027] | +0.035 [+0.033, +0.037] |
+| `E16_mass_hye_distilled_then_output_120p.json` | `E15_mass_hye_tied_trained205k_120p.json` | +0.140 [+0.132, +0.149] | -0.100 [-0.116, -0.084] |
+| `E15_mass_hye_untied_trained205k_120p.json` | `E15_mass_hye_tied_trained205k_120p.json` | +0.119 [+0.111, +0.128] | -0.135 [-0.151, -0.119] |
 
 ## Hidden-state probe: extended model vs stock at the same text position (E13)
 

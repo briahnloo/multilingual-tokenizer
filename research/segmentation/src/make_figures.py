@@ -3,6 +3,7 @@
 fig1_init_cost.png   bpb above stock at initialization, best path, by language and output-row rule (E08-E11)
 fig2_probe_kl.png    KL from stock after a new token, by arm (E13, E14)
 fig3_distill_kl.png  distillation loss per step (E14)
+fig4_loss_vs_belebele.png  two-path bpb gap vs answer-letter accuracy, trained arms (E12, E15, E16)
 Colors: the first three categorical slots of the dataviz skill's validated default palette.
 """
 import json, sys
@@ -79,3 +80,24 @@ if cfg:
     ax.set_title("Distilling new input rows (E14)", fontsize=10, color=TEXT, loc="left")
     fig.tight_layout(); fig.savefig(F / "fig3_distill_kl.png"); plt.close(fig)
 print("figures written to", F)
+
+# Figure 4: loss vs comprehension, Armenian. Note: the distilled arm saw 215K distillation tokens plus 205K LM tokens.
+pts = [("Stock", None, "E12_letter_hye_stock.json"),
+       ("Tied, trained", "E15_mass_hye_tied_trained205k_120p.json", "E12_letter_hye_tied_trained205k.json"),
+       ("Untied, trained", "E15_mass_hye_untied_trained205k_120p.json", "E12_letter_hye_untied_trained205k.json"),
+       ("Distilled input,\nthen output rows", "E16_mass_hye_distilled_then_output_120p.json", "E16_letter_hye_distilled_then_output.json")]
+if all(load(l) and (m is None or load(m)) for _, m, l in pts):
+    fig, ax = plt.subplots(figsize=(5.6, 3.4), dpi=200)
+    ax.grid(True, axis="both")
+    for name, m, l in pts:
+        x = 0.0 if m is None else load(m)["bpb"]["two_path_bound"] - load(m)["bpb"]["stock"]
+        y = 100 * load(l)["accuracy"]
+        ax.scatter([x], [y], s=60, color=C[0] if m else TEXT2, edgecolor="white", linewidth=2, zorder=3)
+        ax.annotate(name, (x, y), xytext=(8, -3 if m else 4), textcoords="offset points", fontsize=8, color=TEXT)
+    ax.axhline(25, color=TEXT2, lw=1, ls=(0, (3, 3)))
+    ax.text(0.245, 25.4, "chance", fontsize=7.5, color=TEXT2, ha="right")
+    ax.set_xlim(-0.02, 0.3); ax.set_ylim(15, 36)
+    ax.set_xlabel("bits per byte above stock (two-path, 120 passages)")
+    ax.set_ylabel("answer-letter Belebele (%)")
+    ax.set_title("Loss and comprehension after new-row training (Armenian)", fontsize=10, color=TEXT, loc="left")
+    fig.tight_layout(); fig.savefig(F / "fig4_loss_vs_belebele.png"); plt.close(fig)

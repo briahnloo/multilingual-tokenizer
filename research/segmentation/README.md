@@ -34,6 +34,15 @@ the extended tokenizers are rebuilt from the committed `merges.json` files with
 - **Belebele comprehension loss is on the input side.** Scored by answer letter (identical tokens under
   both vocabularies), stock gets 32.0% of 200 Armenian questions (above chance, p = 0.015); both
   trained extended models get 19%, untied included (McNemar p ≤ 0.003).
+- **Most of the Belebele drop is an input-row problem, and input rows can fix it.** After a new token,
+  extended models' top prediction over original tokens matches stock's only 26–29% of the time, and
+  ordinary Stage 1 training moves them further from stock (E13). Training only new input rows to match
+  stock's next-token distribution (Linder 2025's KL step) raises agreement to 67% and answer-letter
+  Belebele from 19% to 26.5% (McNemar p = 0.02 vs tied; stock 32%) (E14).
+- **Distilled input rows cost little loss once output rows are trained** (E16): +0.021 bpb canonical and
+  +0.035 two-path against joint untied training, with Belebele unchanged at 26.5%. That arm saw twice
+  the training text (215K distillation + 205K language-model tokens), so an equal-budget split is next.
+- **The scoring-rule reversal holds on 120 passages** (E15, 95% bootstrap intervals do not overlap).
 - **Extended models choose cloze answers by length more** (team's 900-question files): 51–69% pick the
   fewest-token option against 41–45% for original-vocabulary models; adjusting for length does not
   close the gap.
@@ -74,6 +83,7 @@ the extended tokenizers are rebuilt from the committed `merges.json` files with
 | E13 | Hidden-state probe | Armenian, 40 passages + 100 letter prompts: initialization, tied trained, untied trained | `E13_probe_hye_*.json` |
 | E14 | Distilled input rows | 200 steps x 4 chunks of ~800 characters, lr 1e-3, KL to stock; Hewitt output rows frozen | `E14_train_distilled_config.json`, `E14_letter_hye_distilled.json`, `E14_probe_hye_distilled.json` |
 | E15 | 120-passage reruns with bootstrap intervals | Distilled, tied init, tied trained, untied trained | `E15_mass_hye_*_120p.json` |
+| E16 | Distilled input rows, then output rows | E14 rows frozen; new output rows trained 200 steps x 4 x 256 (205K tokens) by LM loss | `E16_*` |
 | R2 | First pilot (Dec 30) | Superseded by E07 and E08; kept for provenance | `round2_pilot/` |
 
 ## Reproduce
