@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{\bpb\ above stock (120 passages)} & \multicolumn{2}{c}{Reading (after a new token)} & \multicolumn{2}{c}{Belebele, letter} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Arm & Canonical & Two-path & KL (nats) & Top-1 agree (\%) & Acc.\ (\%) & $p$ vs stock \\
+\midrule
+Stock & -- & -- & 0 & 100 & 32.0 & -- \\
+\midrule
+Tied (repo) & +0.238\,\tiny[0.22, 0.26] & +0.231\,\tiny[0.22, 0.25] & 2.10 & 29 & 19.0 & 0.001 \\
+Untied (Hewitt) & +0.357\,\tiny[0.34, 0.38] & +0.096\,\tiny[0.09, 0.10] & 2.21 & 27 & 19.5 & 0.003 \\
+Distilled + output & +0.378\,\tiny[0.36, 0.40] & +0.131\,\tiny[0.12, 0.14] & 0.71 & 67 & 26.5 & 0.235 \\
+\bottomrule
+\end{tabular}
+\caption{Armenian after new-row training. Tied and untied arms train on 205K tokens; the distilled arm first distills input rows on 215K tokens, then trains output rows on the same 205K. Brackets: 95\% passage bootstrap. Reading: KL from stock to the extended model over the original vocabulary at shared token boundaries, 40 held-out passages. Belebele: first 200 Armenian questions, answer letter; exact McNemar test.}
+\label{tab:trained}
+\end{table*}

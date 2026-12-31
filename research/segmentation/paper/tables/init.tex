@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & & \multicolumn{3}{c}{\bpb\ above stock} & \multicolumn{2}{c}{Tied (\%)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+Language & Stock & Tied & Hewitt & First & Wrong & Target \\
+\midrule
+Armenian & 1.261 & +0.483 & 0.000 & +0.561 & 97 & 83 \\
+Amharic & 1.741 & +0.279 & 0.000 & +0.515 & 80 & 76 \\
+Tamil & 0.854 & +0.264 & 0.000 & +0.276 & 87 & 86 \\
+Telugu & 0.957 & +0.163 & 0.000 & +0.555 & 72 & 84 \\
+\bottomrule
+\end{tabular}
+\caption{Before any training (40 Belebele passages per language). Gaps use the two-path bound, the better of the two segmentations. \emph{Wrong}: mean next-token probability on new tokens that do not match the upcoming text. \emph{Target}: share of canonical tokens that are new. Hewitt rows reproduce stock exactly.}
+\label{tab:init}
+\end{table}
