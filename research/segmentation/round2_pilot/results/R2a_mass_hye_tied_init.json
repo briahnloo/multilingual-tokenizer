@@ -1,0 +1,15 @@
+{
+ "rows": "mean",
+ "passages": 40,
+ "positions": 5203,
+ "bpb_canonical": 1.7441106464768155,
+ "bpb_original_path_ext_model": 3.1677525515092375,
+ "bpb_stock": 1.2612085553242491,
+ "mean_p_target": 0.0012330325014858492,
+ "mean_mass_new": 0.9707742722410512,
+ "mean_mass_new_consistent_other": 0.0006638989501087986,
+ "mean_mass_old_consistent_other": 0.0025133999145888967,
+ "mean_mass_new_inconsistent": 0.9698245221400889,
+ "mean_mass_old_inconsistent": 0.025765591651232034,
+ "mean_target_is_new": 0.8272150682298673
+}

@@ -1,0 +1,131 @@
+{
+ "lang": "tel_Telu",
+ "output_rows": "tied",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 49850,
+ "positions": 5498,
+ "seconds": 370,
+ "bpb": {
+  "canonical": 1.3739714787296038,
+  "original_path": 1.119518953534,
+  "two_path_bound": 1.119518953534,
+  "stock": 0.9566189128976373
+ },
+ "original_path_more_likely_share": 1.0,
+ "mass_per_position": {
+  "p_correct": 0.006237087170398965,
+  "new_valid_other": 0.0002562830965695208,
+  "orig_valid_other": 0.06404974172724537,
+  "new_invalid": 0.7209668456350575,
+  "orig_invalid": 0.208497561567567
+ },
+ "canonical_tokens_that_are_new": 0.8423062931975264,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.04921523854136467,
+  "spearman_vs_merge_order": 0.02055497094988823,
+  "spearman_vs_byte_length": 0.11347823590040207,
+  "top20": [
+   {
+    "token": "లన",
+    "merge_rank": 1544,
+    "share": 0.0062
+   },
+   {
+    "token": "కల",
+    "merge_rank": 2644,
+    "share": 0.0035
+   },
+   {
+    "token": "లవ",
+    "merge_rank": 2477,
+    "share": 0.0032
+   },
+   {
+    "token": "వల",
+    "merge_rank": 572,
+    "share": 0.0032
+   },
+   {
+    "token": "దల",
+    "merge_rank": 463,
+    "share": 0.0031
+   },
+   {
+    "token": "తల",
+    "merge_rank": 4075,
+    "share": 0.003
+   },
+   {
+    "token": "కర",
+    "merge_rank": 1925,
+    "share": 0.0023
+   },
+   {
+    "token": "రక",
+    "merge_rank": 3347,
+    "share": 0.0023
+   },
+   {
+    "token": "గల",
+    "merge_rank": 1347,
+    "share": 0.0023
+   },
+   {
+    "token": "రవ",
+    "merge_rank": 1519,
+    "share": 0.0022
+   },
+   {
+    "token": "వర",
+    "merge_rank": 1842,
+    "share": 0.0022
+   },
+   {
+    "token": "దన",
+    "merge_rank": 1619,
+    "share": 0.0022
+   },
+   {
+    "token": "తన",
+    "merge_rank": 1511,
+    "share": 0.0022
+   },
+   {
+    "token": "దర",
+    "merge_rank": 3853,
+    "share": 0.0021
+   },
+   {
+    "token": "తర",
+    "merge_rank": 812,
+    "share": 0.002
+   },
+   {
+    "token": "లిన",
+    "merge_rank": 2310,
+    "share": 0.0017
+   },
+   {
+    "token": "ర్�",
+    "merge_rank": 77,
+    "share": 0.0016
+   },
+   {
+    "token": "రగ",
+    "merge_rank": 1039,
+    "share": 0.0014
+   },
+   {
+    "token": "నని",
+    "merge_rank": 1376,
+    "share": 0.0014
+   },
+   {
+    "token": "రని",
+    "merge_rank": 4093,
+    "share": 0.0013
+   }
+  ]
+ }
+}

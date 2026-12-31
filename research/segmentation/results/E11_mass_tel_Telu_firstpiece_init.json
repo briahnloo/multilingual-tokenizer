@@ -1,0 +1,131 @@
+{
+ "lang": "tel_Telu",
+ "output_rows": "first",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 49850,
+ "positions": 5498,
+ "seconds": 394,
+ "bpb": {
+  "canonical": 1.5117580489012843,
+  "original_path": 3.8610157721034684,
+  "two_path_bound": 1.5117580489012843,
+  "stock": 0.9566189128976373
+ },
+ "original_path_more_likely_share": 0.0,
+ "mass_per_position": {
+  "p_correct": 0.0022298945662143402,
+  "new_valid_other": 0.00044360191973169354,
+  "orig_valid_other": 0.0005672997537909749,
+  "new_invalid": 0.9714833820933533,
+  "orig_invalid": 0.02527635966692457
+ },
+ "canonical_tokens_that_are_new": 0.8423062931975264,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.014172309078276157,
+  "spearman_vs_merge_order": 0.04955413192510605,
+  "spearman_vs_byte_length": 0.06209433078765869,
+  "top20": [
+   {
+    "token": "ోధ",
+    "merge_rank": 2232,
+    "share": 0.0007
+   },
+   {
+    "token": "ేశారు",
+    "merge_rank": 1214,
+    "share": 0.0007
+   },
+   {
+    "token": "ేయ",
+    "merge_rank": 2888,
+    "share": 0.0007
+   },
+   {
+    "token": "ుకుంది",
+    "merge_rank": 2891,
+    "share": 0.0007
+   },
+   {
+    "token": "ేశ్వర",
+    "merge_rank": 2910,
+    "share": 0.0007
+   },
+   {
+    "token": "ుకున్నాడు",
+    "merge_rank": 3685,
+    "share": 0.0007
+   },
+   {
+    "token": "ైర్మ",
+    "merge_rank": 2208,
+    "share": 0.0007
+   },
+   {
+    "token": "్వర్య",
+    "merge_rank": 3668,
+    "share": 0.0007
+   },
+   {
+    "token": "్తం",
+    "merge_rank": 3667,
+    "share": 0.0007
+   },
+   {
+    "token": "్లే",
+    "merge_rank": 1731,
+    "share": 0.0007
+   },
+   {
+    "token": "ెనీ",
+    "merge_rank": 1176,
+    "share": 0.0007
+   },
+   {
+    "token": "్యాణ్",
+    "merge_rank": 1725,
+    "share": 0.0007
+   },
+   {
+    "token": "ులపై",
+    "merge_rank": 2916,
+    "share": 0.0007
+   },
+   {
+    "token": "ీలు",
+    "merge_rank": 3767,
+    "share": 0.0007
+   },
+   {
+    "token": "్ఠ",
+    "merge_rank": 3636,
+    "share": 0.0007
+   },
+   {
+    "token": "్సి",
+    "merge_rank": 516,
+    "share": 0.0007
+   },
+   {
+    "token": "్రమంలో",
+    "merge_rank": 1167,
+    "share": 0.0007
+   },
+   {
+    "token": "ేవ",
+    "merge_rank": 528,
+    "share": 0.0007
+   },
+   {
+    "token": "్రమ్",
+    "merge_rank": 3616,
+    "share": 0.0007
+   },
+   {
+    "token": "ెడ",
+    "merge_rank": 1391,
+    "share": 0.0007
+   }
+  ]
+ }
+}

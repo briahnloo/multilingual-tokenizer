@@ -1,0 +1,131 @@
+{
+ "lang": "hye_Armn",
+ "output_rows": "hewitt",
+ "rows": "/home/user/research/rows_hye_untied_200.pt",
+ "passages": 40,
+ "bytes": 37238,
+ "positions": 5203,
+ "seconds": 282,
+ "bpb": {
+  "canonical": 1.5771622988897294,
+  "original_path": 1.3530296900000098,
+  "two_path_bound": 1.35179584953342,
+  "stock": 1.2612085553242491
+ },
+ "original_path_more_likely_share": 0.975,
+ "mass_per_position": {
+  "p_correct": 0.01469688975507881,
+  "new_valid_other": 0.003871504985748384,
+  "orig_valid_other": 0.02442836534444881,
+  "new_invalid": 0.6965379813023018,
+  "orig_invalid": 0.26046645116596534
+ },
+ "canonical_tokens_that_are_new": 0.8272150682298673,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.20459534227848053,
+  "spearman_vs_merge_order": -0.4940163791179657,
+  "spearman_vs_byte_length": -0.24483144283294678,
+  "top20": [
+   {
+    "token": " է",
+    "merge_rank": 13,
+    "share": 0.0251
+   },
+   {
+    "token": " և",
+    "merge_rank": 44,
+    "share": 0.0203
+   },
+   {
+    "token": "ել",
+    "merge_rank": 10,
+    "share": 0.017
+   },
+   {
+    "token": "ում",
+    "merge_rank": 9,
+    "share": 0.0164
+   },
+   {
+    "token": " ու",
+    "merge_rank": 57,
+    "share": 0.0121
+   },
+   {
+    "token": "վել",
+    "merge_rank": 110,
+    "share": 0.0118
+   },
+   {
+    "token": "ական",
+    "merge_rank": 23,
+    "share": 0.011
+   },
+   {
+    "token": " տ",
+    "merge_rank": 31,
+    "share": 0.0101
+   },
+   {
+    "token": " են",
+    "merge_rank": 50,
+    "share": 0.0093
+   },
+   {
+    "token": "ան",
+    "merge_rank": 1,
+    "share": 0.0086
+   },
+   {
+    "token": "ին",
+    "merge_rank": 6,
+    "share": 0.0078
+   },
+   {
+    "token": "ով",
+    "merge_rank": 25,
+    "share": 0.0075
+   },
+   {
+    "token": "ու",
+    "merge_rank": 0,
+    "share": 0.0072
+   },
+   {
+    "token": "եր",
+    "merge_rank": 2,
+    "share": 0.0069
+   },
+   {
+    "token": "ից",
+    "merge_rank": 54,
+    "share": 0.0064
+   },
+   {
+    "token": "ած",
+    "merge_rank": 30,
+    "share": 0.0059
+   },
+   {
+    "token": " մի",
+    "merge_rank": 64,
+    "share": 0.0056
+   },
+   {
+    "token": "ներ",
+    "merge_rank": 11,
+    "share": 0.0055
+   },
+   {
+    "token": " վ",
+    "merge_rank": 46,
+    "share": 0.0051
+   },
+   {
+    "token": "ների",
+    "merge_rank": 42,
+    "share": 0.0049
+   }
+  ]
+ }
+}

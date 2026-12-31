@@ -1,0 +1,131 @@
+{
+ "lang": "hye_Armn",
+ "output_rows": "tied",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 37238,
+ "positions": 5203,
+ "seconds": 302,
+ "bpb": {
+  "canonical": 1.7441106464768155,
+  "original_path": 3.1677525515092375,
+  "two_path_bound": 1.7441106464768155,
+  "stock": 1.2612085553242491
+ },
+ "original_path_more_likely_share": 0.0,
+ "mass_per_position": {
+  "p_correct": 0.0012330325014858492,
+  "new_valid_other": 0.0006638989501087986,
+  "orig_valid_other": 0.0025133999145888967,
+  "new_invalid": 0.9698245221400889,
+  "orig_invalid": 0.025765591651232034
+ },
+ "canonical_tokens_that_are_new": 0.8272150682298673,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.01971711590886116,
+  "spearman_vs_merge_order": -0.07864025235176086,
+  "spearman_vs_byte_length": 0.19323836266994476,
+  "top20": [
+   {
+    "token": "իա",
+    "merge_rank": 805,
+    "share": 0.0013
+   },
+   {
+    "token": "անա",
+    "merge_rank": 1235,
+    "share": 0.0012
+   },
+   {
+    "token": " ա",
+    "merge_rank": 27,
+    "share": 0.0012
+   },
+   {
+    "token": "նն",
+    "merge_rank": 399,
+    "share": 0.0011
+   },
+   {
+    "token": "անան",
+    "merge_rank": 1875,
+    "share": 0.001
+   },
+   {
+    "token": "նա",
+    "merge_rank": 2713,
+    "share": 0.001
+   },
+   {
+    "token": " ն",
+    "merge_rank": 24,
+    "share": 0.001
+   },
+   {
+    "token": "ան",
+    "merge_rank": 1,
+    "share": 0.001
+   },
+   {
+    "token": "իի",
+    "merge_rank": 2200,
+    "share": 0.001
+   },
+   {
+    "token": "անն",
+    "merge_rank": 1634,
+    "share": 0.0009
+   },
+   {
+    "token": " ի",
+    "merge_rank": 231,
+    "share": 0.0009
+   },
+   {
+    "token": " նա",
+    "merge_rank": 148,
+    "share": 0.0009
+   },
+   {
+    "token": " ան",
+    "merge_rank": 55,
+    "share": 0.0009
+   },
+   {
+    "token": "իան",
+    "merge_rank": 583,
+    "share": 0.0009
+   },
+   {
+    "token": "անի",
+    "merge_rank": 63,
+    "share": 0.0009
+   },
+   {
+    "token": "արան",
+    "merge_rank": 505,
+    "share": 0.0009
+   },
+   {
+    "token": "արար",
+    "merge_rank": 200,
+    "share": 0.0009
+   },
+   {
+    "token": "րա",
+    "merge_rank": 109,
+    "share": 0.0009
+   },
+   {
+    "token": "ար",
+    "merge_rank": 3,
+    "share": 0.0009
+   },
+   {
+    "token": "արանի",
+    "merge_rank": 933,
+    "share": 0.0009
+   }
+  ]
+ }
+}

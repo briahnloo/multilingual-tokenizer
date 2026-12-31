@@ -1,0 +1,131 @@
+{
+ "lang": "tam_Taml",
+ "output_rows": "first",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 56729,
+ "positions": 5014,
+ "seconds": 337,
+ "bpb": {
+  "canonical": 1.1299628767537362,
+  "original_path": 2.742072778088296,
+  "two_path_bound": 1.1299628767537362,
+  "stock": 0.8540935689679462
+ },
+ "original_path_more_likely_share": 0.0,
+ "mass_per_position": {
+  "p_correct": 0.0019954497213221624,
+  "new_valid_other": 0.000623432489193802,
+  "orig_valid_other": 0.0007538482659336913,
+  "new_invalid": 0.9705395181582768,
+  "orig_invalid": 0.0260881585380053
+ },
+ "canonical_tokens_that_are_new": 0.8611886717191862,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.031034670770168304,
+  "spearman_vs_merge_order": 0.022670216858386993,
+  "spearman_vs_byte_length": -0.046359945088624954,
+  "top20": [
+   {
+    "token": "ூரில்",
+    "merge_rank": 2112,
+    "share": 0.0016
+   },
+   {
+    "token": "ெல்வ",
+    "merge_rank": 2634,
+    "share": 0.0016
+   },
+   {
+    "token": "ென்று",
+    "merge_rank": 2110,
+    "share": 0.0016
+   },
+   {
+    "token": "ேர்த",
+    "merge_rank": 3563,
+    "share": 0.0016
+   },
+   {
+    "token": "ொள்ள",
+    "merge_rank": 563,
+    "share": 0.0016
+   },
+   {
+    "token": "ேஷ",
+    "merge_rank": 1013,
+    "share": 0.0016
+   },
+   {
+    "token": "ெல்ல",
+    "merge_rank": 566,
+    "share": 0.0016
+   },
+   {
+    "token": "ெடுத்த",
+    "merge_rank": 2200,
+    "share": 0.0016
+   },
+   {
+    "token": "ெரிக்க",
+    "merge_rank": 766,
+    "share": 0.0016
+   },
+   {
+    "token": "ீட்டு",
+    "merge_rank": 2589,
+    "share": 0.0016
+   },
+   {
+    "token": "ெடுத்து",
+    "merge_rank": 3734,
+    "share": 0.0016
+   },
+   {
+    "token": "ேல்",
+    "merge_rank": 2195,
+    "share": 0.0016
+   },
+   {
+    "token": "ீம்",
+    "merge_rank": 3367,
+    "share": 0.0016
+   },
+   {
+    "token": "ோதே",
+    "merge_rank": 3581,
+    "share": 0.0016
+   },
+   {
+    "token": "ெளி",
+    "merge_rank": 3996,
+    "share": 0.0016
+   },
+   {
+    "token": "ையாளர்கள்",
+    "merge_rank": 2939,
+    "share": 0.0016
+   },
+   {
+    "token": "ேயே",
+    "merge_rank": 738,
+    "share": 0.0016
+   },
+   {
+    "token": "ீழ",
+    "merge_rank": 737,
+    "share": 0.0016
+   },
+   {
+    "token": "ைத்தான்",
+    "merge_rank": 4059,
+    "share": 0.0016
+   },
+   {
+    "token": "ென்றால்",
+    "merge_rank": 2618,
+    "share": 0.0016
+   }
+  ]
+ }
+}

@@ -41,3 +41,6 @@ results/vocab/**/tokenizer.json
 /checkpoints
 /data
 /.venv
+
+# Trained new-row tensors from research/ (about 16 MB each); configs and results are committed.
+research/**/*.pt

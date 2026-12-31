@@ -1,0 +1,131 @@
+{
+ "lang": "tam_Taml",
+ "output_rows": "tied",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 56729,
+ "positions": 5014,
+ "seconds": 224,
+ "bpb": {
+  "canonical": 1.1181261480616098,
+  "original_path": 1.2183830030930454,
+  "two_path_bound": 1.118102334022818,
+  "stock": 0.8540935689679462
+ },
+ "original_path_more_likely_share": 0.025,
+ "mass_per_position": {
+  "p_correct": 0.005022469695965152,
+  "new_valid_other": 0.0005960276430819696,
+  "orig_valid_other": 0.013090764034854083,
+  "new_invalid": 0.8656803611973298,
+  "orig_invalid": 0.11561311394166414
+ },
+ "canonical_tokens_that_are_new": 0.8611886717191862,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.07114771008491516,
+  "spearman_vs_merge_order": 0.026607317849993706,
+  "spearman_vs_byte_length": 0.005509429145604372,
+  "top20": [
+   {
+    "token": "ுத",
+    "merge_rank": 84,
+    "share": 0.0042
+   },
+   {
+    "token": "து",
+    "merge_rank": 23,
+    "share": 0.0042
+   },
+   {
+    "token": "ுத்",
+    "merge_rank": 445,
+    "share": 0.0041
+   },
+   {
+    "token": "த்",
+    "merge_rank": 145,
+    "share": 0.0039
+   },
+   {
+    "token": "ும்",
+    "merge_rank": 17,
+    "share": 0.0037
+   },
+   {
+    "token": "மு",
+    "merge_rank": 326,
+    "share": 0.0037
+   },
+   {
+    "token": "ும",
+    "merge_rank": 129,
+    "share": 0.0037
+   },
+   {
+    "token": "ுன",
+    "merge_rank": 3052,
+    "share": 0.0035
+   },
+   {
+    "token": "னு",
+    "merge_rank": 1415,
+    "share": 0.0035
+   },
+   {
+    "token": "தும்",
+    "merge_rank": 442,
+    "share": 0.0035
+   },
+   {
+    "token": "மது",
+    "merge_rank": 807,
+    "share": 0.0035
+   },
+   {
+    "token": "முத",
+    "merge_rank": 2875,
+    "share": 0.0035
+   },
+   {
+    "token": "ம்",
+    "merge_rank": 4,
+    "share": 0.0034
+   },
+   {
+    "token": "மும்",
+    "merge_rank": 453,
+    "share": 0.0033
+   },
+   {
+    "token": "மத",
+    "merge_rank": 3101,
+    "share": 0.0033
+   },
+   {
+    "token": "தம",
+    "merge_rank": 2879,
+    "share": 0.0033
+   },
+   {
+    "token": "ுக்",
+    "merge_rank": 283,
+    "share": 0.0033
+   },
+   {
+    "token": "தம்",
+    "merge_rank": 1617,
+    "share": 0.0033
+   },
+   {
+    "token": "ுட்",
+    "merge_rank": 3328,
+    "share": 0.0032
+   },
+   {
+    "token": "னும்",
+    "merge_rank": 1012,
+    "share": 0.0031
+   }
+  ]
+ }
+}

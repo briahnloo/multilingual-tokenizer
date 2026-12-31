@@ -1,0 +1,68 @@
+# Segmentation and output-row study (bloo's research thread)
+
+Follow-up analysis to *Fewer Tokens, Same Loss* (NAACL 2027 SRW draft). It asks why an extended
+Qwen3-0.6B that ties the original vocabulary on bits per byte still loses Belebele points, and
+whether how new tokens' **output** rows are set explains part of it.
+
+Everything here runs on CPU (4 cores, 16 GB) against the team code in this repository, unchanged:
+the extended tokenizers are rebuilt from the committed `merges.json` files with
+`tokpremium.vocab.continue_bpe.extend`, and new input rows use the repo's mean-of-pieces rule.
+
+## Questions
+
+1. **Absorption.** Qwen3-0.6B ties input and output embeddings, so a mean-of-pieces input row is
+   also the new token's output row. Where does next-token probability go at initialization?
+2. **Separate output rows.** If new tokens get their own output rows (mean of all original output
+   rows, after Hewitt 2021), does the model keep what stock knows?
+3. **Fair loss.** Every new token splits exactly into original tokens, so the original segmentation is
+   also a valid path. How much does scoring only the canonical path change bits per byte?
+4. **Scoring artifacts.** Do extended models pick Belebele answers by length, and does an
+   answer-letter format remove the tokenizer from the score?
+
+## Layout
+
+| Path | What it is |
+| --- | --- |
+| `src/extmodel.py` | Builds stock and extended models; output rows `tied` (repo), `hewitt` or `first` |
+| `src/segmentation_mass.py` | Bits per byte on canonical, original and two-path scoring; where probability goes |
+| `src/train_newrows.py` | Stage 1, new rows only, the repo recipe scaled to CPU; tied or untied |
+| `src/belebele_letter.py` | Belebele scored by answer letter (A to D) |
+| `src/length_bias.py` | Length bias in the team's committed Belebele predictions |
+| `src/make_summary.py` | Regenerates `results/SUMMARY.md` from the JSON files |
+| `results/E*.json` | One file per experiment (see the index below) |
+| `results/SUMMARY.md` | Every number in one place, generated |
+| `logs/` | Training logs |
+| `scripts/` | The exact run order used |
+| `round2_pilot/` | The first pilot (December 30), kept for provenance; superseded by E07 and E08 |
+
+## Experiment index
+
+| ID | Question | Setup | File |
+| --- | --- | --- | --- |
+| E01 | Length bias | Team's 900-question Belebele files, 9 Armenian arms | `E01_length_bias_hye.json` |
+| E05 | Untied training | 200 steps x 4 x 256 tokens (205K), lr 1e-3, new input and output rows | `logs/E05_train_untied.log`, `E05_train_untied_config.json` |
+| E06 | Untied after training | 40 Belebele passages | `E06_mass_hye_untied_trained205k.json` |
+| E07 | Tied after training | Same budget, repo's tied rows | `E07_mass_hye_tied_trained205k_v2.json` |
+| E08 | Tied at initialization | Armenian | `E08_mass_hye_tied_init_v2.json` |
+| E09 | Tied at initialization | Telugu, Tamil, Amharic | `E09_mass_<lang>_tied_init.json` |
+| E10 | Untied (Hewitt) at initialization | All four languages | `E10_mass_<lang>_untied_init.json` |
+| E11 | First-piece output rows at initialization | All four languages | `E11_mass_<lang>_firstpiece_init.json` |
+| E12 | Answer-letter Belebele | Armenian, first 200 questions: stock, tied trained, untied trained | `E12_letter_hye_*.json` |
+
+## Reproduce
+
+```bash
+pip install torch transformers datasets tokenizers
+R=/path/to/multilingual-tokenizer   # this repository
+python src/train_newrows.py --repo $R --output-rows hewitt --steps 200 --out rows_untied.pt
+python src/segmentation_mass.py --repo $R --lang hye_Armn --output-rows hewitt --rows rows_untied.pt --out results/E06.json
+python src/make_summary.py
+```
+
+Trained rows (`*.pt`, about 16 MB each) are not committed; each result file records the rows it
+scored and the training configs are in `results/`.
+
+## Limits
+
+One seed, 40 passages per language, CPU training at about a tenth of the paper's 2M-token
+Stage 1 budget. Results are a pilot for the full-budget GPU runs, not a replacement for them.

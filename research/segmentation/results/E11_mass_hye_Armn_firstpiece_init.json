@@ -1,0 +1,131 @@
+{
+ "lang": "hye_Armn",
+ "output_rows": "first",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 37238,
+ "positions": 5203,
+ "seconds": 308,
+ "bpb": {
+  "canonical": 1.821887562199639,
+  "original_path": 5.1465228519479425,
+  "two_path_bound": 1.821887562199639,
+  "stock": 1.2612085553242491
+ },
+ "original_path_more_likely_share": 0.0,
+ "mass_per_position": {
+  "p_correct": 0.00043452906692446083,
+  "new_valid_other": 0.0005047549631243728,
+  "orig_valid_other": 0.00028247208460440814,
+  "new_invalid": 0.9878315715097405,
+  "orig_invalid": 0.010946787284875997
+ },
+ "canonical_tokens_that_are_new": 0.8272150682298673,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.010438896715641022,
+  "spearman_vs_merge_order": 0.1323775053024292,
+  "spearman_vs_byte_length": 0.21314996480941772,
+  "top20": [
+   {
+    "token": "ակները",
+    "merge_rank": 2193,
+    "share": 0.0005
+   },
+   {
+    "token": "աւոր",
+    "merge_rank": 2048,
+    "share": 0.0005
+   },
+   {
+    "token": "ացնելով",
+    "merge_rank": 2064,
+    "share": 0.0005
+   },
+   {
+    "token": "աստանում",
+    "merge_rank": 2080,
+    "share": 0.0005
+   },
+   {
+    "token": "ազրույց",
+    "merge_rank": 2085,
+    "share": 0.0005
+   },
+   {
+    "token": "ագրի",
+    "merge_rank": 2109,
+    "share": 0.0005
+   },
+   {
+    "token": "աժամանակ",
+    "merge_rank": 2121,
+    "share": 0.0005
+   },
+   {
+    "token": "աշտպան",
+    "merge_rank": 2128,
+    "share": 0.0005
+   },
+   {
+    "token": "առանգ",
+    "merge_rank": 2145,
+    "share": 0.0005
+   },
+   {
+    "token": "ակաս",
+    "merge_rank": 2152,
+    "share": 0.0005
+   },
+   {
+    "token": "ակառ",
+    "merge_rank": 2183,
+    "share": 0.0005
+   },
+   {
+    "token": "աքաղաք",
+    "merge_rank": 2040,
+    "share": 0.0005
+   },
+   {
+    "token": "աբեկ",
+    "merge_rank": 2195,
+    "share": 0.0005
+   },
+   {
+    "token": "այման",
+    "merge_rank": 2208,
+    "share": 0.0005
+   },
+   {
+    "token": "ավիճ",
+    "merge_rank": 2215,
+    "share": 0.0005
+   },
+   {
+    "token": "արման",
+    "merge_rank": 2218,
+    "share": 0.0005
+   },
+   {
+    "token": "աների",
+    "merge_rank": 2262,
+    "share": 0.0005
+   },
+   {
+    "token": "ահավ",
+    "merge_rank": 2268,
+    "share": 0.0005
+   },
+   {
+    "token": "ավարական",
+    "merge_rank": 2291,
+    "share": 0.0005
+   },
+   {
+    "token": "ամենը",
+    "merge_rank": 2298,
+    "share": 0.0005
+   }
+  ]
+ }
+}

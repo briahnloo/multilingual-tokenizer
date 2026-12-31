@@ -1,0 +1,131 @@
+{
+ "lang": "tam_Taml",
+ "output_rows": "hewitt",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 56729,
+ "positions": 5014,
+ "seconds": 313,
+ "bpb": {
+  "canonical": 2.078706819688133,
+  "original_path": 0.8540852460371938,
+  "two_path_bound": 0.8540852460371938,
+  "stock": 0.8540935689679462
+ },
+ "original_path_more_likely_share": 1.0,
+ "mass_per_position": {
+  "p_correct": 0.00945243870048636,
+  "new_valid_other": 5.018668489326191e-08,
+  "orig_valid_other": 0.11046276952274905,
+  "new_invalid": 0.00012155716273610475,
+  "orig_invalid": 0.879984819394798
+ },
+ "canonical_tokens_that_are_new": 0.8611886717191862,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.004885806702077389,
+  "spearman_vs_merge_order": 0.33263930678367615,
+  "spearman_vs_byte_length": 0.221374973654747,
+  "top20": [
+   {
+    "token": "பட்ச",
+    "merge_rank": 2537,
+    "share": 0.0002
+   },
+   {
+    "token": " பொலிஸ",
+    "merge_rank": 2515,
+    "share": 0.0002
+   },
+   {
+    "token": "கடந்த",
+    "merge_rank": 2516,
+    "share": 0.0002
+   },
+   {
+    "token": "க்கில்",
+    "merge_rank": 2517,
+    "share": 0.0002
+   },
+   {
+    "token": " மருத்துவமனையில்",
+    "merge_rank": 2518,
+    "share": 0.0002
+   },
+   {
+    "token": " மூட",
+    "merge_rank": 2519,
+    "share": 0.0002
+   },
+   {
+    "token": " தெரிவித்துள்ளது",
+    "merge_rank": 2521,
+    "share": 0.0002
+   },
+   {
+    "token": " வெங்க",
+    "merge_rank": 2522,
+    "share": 0.0002
+   },
+   {
+    "token": "’’",
+    "merge_rank": 2524,
+    "share": 0.0002
+   },
+   {
+    "token": "ினார்கள்",
+    "merge_rank": 2531,
+    "share": 0.0002
+   },
+   {
+    "token": "ாமர",
+    "merge_rank": 2532,
+    "share": 0.0002
+   },
+   {
+    "token": " தன்னை",
+    "merge_rank": 2533,
+    "share": 0.0002
+   },
+   {
+    "token": " மதுரை",
+    "merge_rank": 2534,
+    "share": 0.0002
+   },
+   {
+    "token": " அதிமுக",
+    "merge_rank": 2514,
+    "share": 0.0002
+   },
+   {
+    "token": "ளித்த",
+    "merge_rank": 2538,
+    "share": 0.0002
+   },
+   {
+    "token": " பண்ட",
+    "merge_rank": 2541,
+    "share": 0.0002
+   },
+   {
+    "token": "ுகளையும்",
+    "merge_rank": 2543,
+    "share": 0.0002
+   },
+   {
+    "token": " தடுப்பூசி",
+    "merge_rank": 2544,
+    "share": 0.0002
+   },
+   {
+    "token": " பாஜ",
+    "merge_rank": 2545,
+    "share": 0.0002
+   },
+   {
+    "token": " தமிழ்நாடு",
+    "merge_rank": 2547,
+    "share": 0.0002
+   }
+  ]
+ }
+}

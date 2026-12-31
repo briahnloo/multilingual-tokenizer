@@ -1,0 +1,131 @@
+{
+ "lang": "tel_Telu",
+ "output_rows": "hewitt",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 49850,
+ "positions": 5498,
+ "seconds": 311,
+ "bpb": {
+  "canonical": 2.8038583843768987,
+  "original_path": 0.9566184721804507,
+  "two_path_bound": 0.9566184721804507,
+  "stock": 0.9566189128976373
+ },
+ "original_path_more_likely_share": 1.0,
+ "mass_per_position": {
+  "p_correct": 0.010130897643575285,
+  "new_valid_other": 1.0085823685637083e-08,
+  "orig_valid_other": 0.24611417132050556,
+  "new_invalid": 3.6509076985446066e-05,
+  "orig_invalid": 0.7437501438530368
+ },
+ "canonical_tokens_that_are_new": 0.8423062931975264,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.004885077476501465,
+  "spearman_vs_merge_order": 0.2946455180644989,
+  "spearman_vs_byte_length": 0.28223279118537903,
+  "top20": [
+   {
+    "token": "యల్",
+    "merge_rank": 2068,
+    "share": 0.0002
+   },
+   {
+    "token": "హుల్",
+    "merge_rank": 2055,
+    "share": 0.0002
+   },
+   {
+    "token": " మోడీ",
+    "merge_rank": 2056,
+    "share": 0.0002
+   },
+   {
+    "token": "చ్చిన",
+    "merge_rank": 2057,
+    "share": 0.0002
+   },
+   {
+    "token": "షనర్",
+    "merge_rank": 3411,
+    "share": 0.0002
+   },
+   {
+    "token": "శి",
+    "merge_rank": 2059,
+    "share": 0.0002
+   },
+   {
+    "token": " కిలో",
+    "merge_rank": 2060,
+    "share": 0.0002
+   },
+   {
+    "token": " కొందరు",
+    "merge_rank": 2061,
+    "share": 0.0002
+   },
+   {
+    "token": "డుతున్నారు",
+    "merge_rank": 2062,
+    "share": 0.0002
+   },
+   {
+    "token": "వ్యాప్తంగా",
+    "merge_rank": 2064,
+    "share": 0.0002
+   },
+   {
+    "token": "ట్రో",
+    "merge_rank": 2066,
+    "share": 0.0002
+   },
+   {
+    "token": " అంటున్నారు",
+    "merge_rank": 2053,
+    "share": 0.0002
+   },
+   {
+    "token": "యాతో",
+    "merge_rank": 3410,
+    "share": 0.0002
+   },
+   {
+    "token": "స్మ",
+    "merge_rank": 2071,
+    "share": 0.0002
+   },
+   {
+    "token": "ామీ",
+    "merge_rank": 2072,
+    "share": 0.0002
+   },
+   {
+    "token": "న్ఫ",
+    "merge_rank": 3409,
+    "share": 0.0002
+   },
+   {
+    "token": " కొద్ది",
+    "merge_rank": 2077,
+    "share": 0.0002
+   },
+   {
+    "token": " రోడ్",
+    "merge_rank": 2078,
+    "share": 0.0002
+   },
+   {
+    "token": " కార్యక్రమ",
+    "merge_rank": 2079,
+    "share": 0.0002
+   },
+   {
+    "token": " గురు",
+    "merge_rank": 2080,
+    "share": 0.0002
+   }
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "rows": "hewitt",
+ "passages": 40,
+ "positions": 5203,
+ "bpb_canonical": 3.525369670275683,
+ "bpb_original_path_ext_model": 1.261207983077126,
+ "bpb_stock": 1.2612085553242491,
+ "mean_p_target": 0.008486343801699082,
+ "mean_mass_new": 3.246726284009677e-05,
+ "mean_mass_new_consistent_other": 1.083961737063554e-08,
+ "mean_mass_old_consistent_other": 0.14290344047111417,
+ "mean_mass_new_inconsistent": 3.2450429661304314e-05,
+ "mean_mass_old_inconsistent": 0.8485910529480195,
+ "mean_target_is_new": 0.8272150682298673
+}

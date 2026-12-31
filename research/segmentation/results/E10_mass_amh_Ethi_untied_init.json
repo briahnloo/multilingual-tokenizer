@@ -1,0 +1,131 @@
+{
+ "lang": "amh_Ethi",
+ "output_rows": "hewitt",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 34801,
+ "positions": 5445,
+ "seconds": 277,
+ "bpb": {
+  "canonical": 3.3064813801217126,
+  "original_path": 1.7410091164291728,
+  "two_path_bound": 1.7410091164291728,
+  "stock": 1.7409871500919891
+ },
+ "original_path_more_likely_share": 1.0,
+ "mass_per_position": {
+  "p_correct": 0.010302780688643681,
+  "new_valid_other": 4.000296758312229e-08,
+  "orig_valid_other": 0.2184184246098752,
+  "new_invalid": 0.00015658625679346408,
+  "orig_invalid": 0.7711368525836807
+ },
+ "canonical_tokens_that_are_new": 0.7583103764921947,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.004884922411292791,
+  "spearman_vs_merge_order": 0.24581339955329895,
+  "spearman_vs_byte_length": 0.14790622889995575,
+  "top20": [
+   {
+    "token": "ራም",
+    "merge_rank": 2542,
+    "share": 0.0002
+   },
+   {
+    "token": "ገልግ",
+    "merge_rank": 2525,
+    "share": 0.0002
+   },
+   {
+    "token": "ሮና",
+    "merge_rank": 2527,
+    "share": 0.0002
+   },
+   {
+    "token": " ይመስላል",
+    "merge_rank": 2529,
+    "share": 0.0002
+   },
+   {
+    "token": " ስቴትስ",
+    "merge_rank": 2530,
+    "share": 0.0002
+   },
+   {
+    "token": "ተናል",
+    "merge_rank": 2531,
+    "share": 0.0002
+   },
+   {
+    "token": " እድል",
+    "merge_rank": 2532,
+    "share": 0.0002
+   },
+   {
+    "token": "ጋለ",
+    "merge_rank": 2533,
+    "share": 0.0002
+   },
+   {
+    "token": "ቶቻችን",
+    "merge_rank": 2534,
+    "share": 0.0002
+   },
+   {
+    "token": " ሚኒስትሩ",
+    "merge_rank": 2535,
+    "share": 0.0002
+   },
+   {
+    "token": " የከተማ",
+    "merge_rank": 2536,
+    "share": 0.0002
+   },
+   {
+    "token": "ኖዶ",
+    "merge_rank": 2538,
+    "share": 0.0002
+   },
+   {
+    "token": " ልምድ",
+    "merge_rank": 2539,
+    "share": 0.0002
+   },
+   {
+    "token": " ጠቁ",
+    "merge_rank": 2524,
+    "share": 0.0002
+   },
+   {
+    "token": " የሚገኘው",
+    "merge_rank": 2545,
+    "share": 0.0002
+   },
+   {
+    "token": "ሎቹ",
+    "merge_rank": 2546,
+    "share": 0.0002
+   },
+   {
+    "token": " ድርሻ",
+    "merge_rank": 2547,
+    "share": 0.0002
+   },
+   {
+    "token": " ለመስጠት",
+    "merge_rank": 2548,
+    "share": 0.0002
+   },
+   {
+    "token": "ሰል",
+    "merge_rank": 2549,
+    "share": 0.0002
+   },
+   {
+    "token": "ርም",
+    "merge_rank": 2550,
+    "share": 0.0002
+   }
+  ]
+ }
+}

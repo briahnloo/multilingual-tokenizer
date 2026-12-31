@@ -1,0 +1,131 @@
+{
+ "lang": "amh_Ethi",
+ "output_rows": "tied",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 34801,
+ "positions": 5445,
+ "seconds": 275,
+ "bpb": {
+  "canonical": 2.0198435711731526,
+  "original_path": 2.440930186030199,
+  "two_path_bound": 2.0198435711731526,
+  "stock": 1.7409871500919891
+ },
+ "original_path_more_likely_share": 0.0,
+ "mass_per_position": {
+  "p_correct": 0.006798304039939207,
+  "new_valid_other": 0.0002455753764945216,
+  "orig_valid_other": 0.045061596928062206,
+  "new_invalid": 0.8012813258860307,
+  "orig_invalid": 0.1466170602475842
+ },
+ "canonical_tokens_that_are_new": 0.7583103764921947,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.06132209300994873,
+  "spearman_vs_merge_order": 0.011555435135960579,
+  "spearman_vs_byte_length": 0.03618098422884941,
+  "top20": [
+   {
+    "token": "ውው",
+    "merge_rank": 2556,
+    "share": 0.0048
+   },
+   {
+    "token": "ንን",
+    "merge_rank": 324,
+    "share": 0.0039
+   },
+   {
+    "token": "ንት",
+    "merge_rank": 238,
+    "share": 0.0038
+   },
+   {
+    "token": "ትን",
+    "merge_rank": 129,
+    "share": 0.0038
+   },
+   {
+    "token": "ውን",
+    "merge_rank": 65,
+    "share": 0.0038
+   },
+   {
+    "token": "ትም",
+    "merge_rank": 2168,
+    "share": 0.0036
+   },
+   {
+    "token": "ውም",
+    "merge_rank": 809,
+    "share": 0.0035
+   },
+   {
+    "token": "ምንት",
+    "merge_rank": 1313,
+    "share": 0.0034
+   },
+   {
+    "token": "ምን",
+    "merge_rank": 364,
+    "share": 0.0033
+   },
+   {
+    "token": "ንም",
+    "merge_rank": 146,
+    "share": 0.0033
+   },
+   {
+    "token": "ትል",
+    "merge_rank": 1412,
+    "share": 0.0028
+   },
+   {
+    "token": "ውል",
+    "merge_rank": 783,
+    "share": 0.0026
+   },
+   {
+    "token": "ትር",
+    "merge_rank": 1236,
+    "share": 0.0024
+   },
+   {
+    "token": "ርት",
+    "merge_rank": 166,
+    "share": 0.0024
+   },
+   {
+    "token": "ልን",
+    "merge_rank": 1234,
+    "share": 0.0024
+   },
+   {
+    "token": "ምስት",
+    "merge_rank": 3085,
+    "share": 0.0024
+   },
+   {
+    "token": "ልም",
+    "merge_rank": 308,
+    "share": 0.0023
+   },
+   {
+    "token": "ትስ",
+    "merge_rank": 2036,
+    "share": 0.0022
+   },
+   {
+    "token": "ስት",
+    "merge_rank": 82,
+    "share": 0.0022
+   },
+   {
+    "token": "ርን",
+    "merge_rank": 2251,
+    "share": 0.0022
+   }
+  ]
+ }
+}
