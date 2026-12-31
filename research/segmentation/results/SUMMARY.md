@@ -30,6 +30,7 @@ bpb = bits per byte. *Two-path* = log(p canonical + p original), a lower bound o
 | `E12_letter_hye_stock.json` | stock | 32.0% | 4% / 24% / 36% / 36% | 0.637 |
 | `E12_letter_hye_tied_trained205k.json` | tied | 19.0% | 4% / 19% / 10% / 66% | 0.855 |
 | `E12_letter_hye_untied_trained205k.json` | hewitt | 19.5% | 2% / 30% / 6% / 62% | 0.773 |
+| `E14_letter_hye_distilled.json` | hewitt | 26.5% | 7% / 32% / 8% / 53% | 0.845 |
 
 ## Belebele length bias (team's 900-question files, Armenian)
 
@@ -54,3 +55,4 @@ Positions are token boundaries shared by both segmentations (with continued BPE,
 | `E13_probe_hye_init.json` | 4296 / 867 | 1.838 | 0.707 | 26.2% | 0.65 / 0.59 / 0.67 / 0.64 / 0.74 | 1.00 / 0.96 / 0.95 / 0.94 / 0.86 |
 | `E13_probe_hye_tied_trained205k.json` | 4296 / 867 | 2.098 | 1.231 | 28.6% | 0.58 / 0.58 / 0.67 / 0.63 / 0.71 | 1.00 / 0.96 / 0.96 / 0.95 / 0.88 |
 | `E13_probe_hye_untied_trained205k.json` | 4296 / 867 | 2.208 | 1.388 | 27.5% | 0.60 / 0.56 / 0.66 / 0.62 / 0.72 | 1.00 / 0.95 / 0.95 / 0.94 / 0.86 |
+| `E14_probe_hye_distilled.json` | 4296 / 867 | 0.713 | 0.392 | 67.2% | 0.61 / 0.60 / 0.68 / 0.67 / 0.79 | 1.00 / 0.96 / 0.95 / 0.94 / 0.91 |

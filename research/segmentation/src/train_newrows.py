@@ -15,7 +15,7 @@ from datasets import load_dataset
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extmodel import EOT, build  # noqa: E402
+from extmodel import EOT, build, load_rows  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--repo", type=Path, required=True)
@@ -26,6 +26,9 @@ ap.add_argument("--batch", type=int, default=4)
 ap.add_argument("--seq", type=int, default=256)
 ap.add_argument("--lr", type=float, default=1e-3)
 ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--init-rows", default=None, help="start from these new rows (.pt), e.g. distilled input rows")
+ap.add_argument("--train", default="both", choices=["both", "output"],
+                help="untied only: 'output' freezes the new input rows (E16: distilled input rows, then output rows)")
 ap.add_argument("--out", type=Path, required=True)
 a = ap.parse_args()
 torch.manual_seed(a.seed)
@@ -33,6 +36,8 @@ torch.set_num_threads(4)
 
 _, ext_tok, model, new_ids, _ = build(a.repo, a.lang, a.output_rows)
 first_new = new_ids[0]
+if a.init_rows:
+    load_rows(model, a.init_rows, first_new)
 held = set()
 for p in load_dataset("facebook/belebele", a.lang, split="test")["flores_passage"]:
     held.update(s.strip() for s in p.split("\n") if len(s.strip()) > 40)
@@ -51,7 +56,7 @@ print("sequences", len(seqs), "documents dropped for Belebele overlap", dropped,
 
 for p in model.parameters():
     p.requires_grad_(False)
-params = [model.get_input_embeddings().weight]
+params = [] if (a.output_rows == "hewitt" and a.train == "output") else [model.get_input_embeddings().weight]
 if a.output_rows == "hewitt":
     params.append(model.lm_head.weight)
 for W in params:

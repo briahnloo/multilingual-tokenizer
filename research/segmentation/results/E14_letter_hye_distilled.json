@@ -1,0 +1,1417 @@
+{
+ "lang": "hye_Armn",
+ "arm": "hewitt",
+ "rows": "rows_hye_distilled_200.pt",
+ "questions": 200,
+ "accuracy": 0.265,
+ "prediction_share_A_to_D": [
+  0.07,
+  0.32,
+  0.08,
+  0.53
+ ],
+ "mean_letter_mass": 0.8451172467228025,
+ "seconds": 119,
+ "examples": [
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Accordion/Right_hand",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.7876431569457054
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Accordion/Right_hand",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.9837085753679276
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/All_About_Converting_From_Several_Video_Formats_To_DVD",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.9124034270644188
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/All_About_Converting_From_Several_Video_Formats_To_DVD",
+   "gold": 2,
+   "pred": 3,
+   "letter_mass": 0.8750595301389694
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/American_Revolution/The_Battles_of_Trenton_and_Princeton",
+   "gold": 3,
+   "pred": 1,
+   "letter_mass": 0.856003001332283
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/American_Revolution/The_Declaration_of_Independence",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.8170443773269653
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/American_Revolution/The_Declaration_of_Independence",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.8509136401116848
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/American_Revolution/Ticonderoga_and_Bunker_Hill",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.9591158106923103
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/American_Revolution/Ticonderoga_and_Bunker_Hill",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.718242235481739
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Ancient_China/Government",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.982127346098423
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Animal_Behavior/Army_Ants_-_Social_Hierarchy,_Life_Cycles,_and_Migration",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.9011742398142815
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Animal_Behavior/Army_Ants_-_Social_Hierarchy,_Life_Cycles,_and_Migration",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.8932973369956017
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Animal_Behavior/Biological_Rhythms",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9596120901405811
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Animal_Behavior/Population_Genetics",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9776667621918023
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Animal_Behavior/Population_Genetics",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.8237051144242287
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Applied_Ecology/Nature_Tourism",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9549006018787622
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Applied_Ecology/New_Societies_and_Cultures",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.6837490722537041
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Basic_Physics_of_Digital_Radiography/The_Basics",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9128361493349075
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Basic_Physics_of_Digital_Radiography/The_Basics",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.8965094015002251
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Basic_Physics_of_Digital_Radiography/The_Computer",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.682744175195694
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Basic_Physics_of_Digital_Radiography/The_Computer",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.935307789593935
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Blended_Learning_in_K-12/Blended_Learning_in_Grades_9-12",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.9230182468891144
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Blended_Learning_in_K-12/Blended_Learning_in_Grades_9-12",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.89653280377388
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Blended_Learning_in_K-12/Synchronous_and_asynchronous_communication_methods",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.8569749593734741
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Blended_Learning_in_K-12/Synchronous_and_asynchronous_communication_methods",
+   "gold": 3,
+   "pred": 1,
+   "letter_mass": 0.9546333998441696
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Castles_of_England/The_Development_of_the_Castle",
+   "gold": 4,
+   "pred": 1,
+   "letter_mass": 0.925526387989521
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Castles_of_England/The_Development_of_the_Castle",
+   "gold": 3,
+   "pred": 3,
+   "letter_mass": 0.9648988768458366
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Castles_of_England/Tudor_Castles",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.9552028626203537
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Castles_of_England/Tudor_Castles",
+   "gold": 2,
+   "pred": 1,
+   "letter_mass": 0.9226661175489426
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Coaching_Youth_Middle_Distance_Runners/Introduction",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.8884840831160545
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Coaching_Youth_Middle_Distance_Runners/Introduction",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.9052249379456043
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Coaching_Youth_Middle_Distance_Runners/Nutrition",
+   "gold": 3,
+   "pred": 1,
+   "letter_mass": 0.9009828045964241
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Coaching_Youth_Middle_Distance_Runners/Nutrition",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.8649767483584583
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Coaching_Youth_Middle_Distance_Runners/Training",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.9001584239304066
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Coaching_Youth_Middle_Distance_Runners/Training",
+   "gold": 3,
+   "pred": 3,
+   "letter_mass": 0.9204751998186111
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Cognitive_Psychology_and_Cognitive_Neuroscience/Behavioural_and_Neuroscience_Methods",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.8625054266303778
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Cognitive_Psychology_and_Cognitive_Neuroscience/Behavioural_and_Neuroscience_Methods",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.8723604455590248
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Cognitive_Psychology_and_Cognitive_Neuroscience/Evolutionary_Perspective_on_Social_Cognitions",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.7678372524678707
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Cognitive_Psychology_and_Cognitive_Neuroscience/Evolutionary_Perspective_on_Social_Cognitions",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.7101241573691368
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Cognitive_Psychology_and_Cognitive_Neuroscience/Knowledge_Representation_and_Hemispheric_Specialisation",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.677143320441246
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Cognitive_Psychology_and_Cognitive_Neuroscience/Knowledge_Representation_and_Hemispheric_Specialisation",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.6720903664827347
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Cognitive_Psychology_and_Cognitive_Neuroscience/Problem_Solving_from_an_Evolutionary_Perspective",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.7323316410183907
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Cognitive_Psychology_and_Cognitive_Neuroscience/Problem_Solving_from_an_Evolutionary_Perspective",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.8566933423280716
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Communication_Theory/Nonverbal_Communication",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.38086973689496517
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Communication_Theory/Nonverbal_Communication",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.19899275060743093
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Communication_Theory/Orality_and_Literacy",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9440759420394897
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Communication_Theory/Orality_and_Literacy",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.9452374167740345
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Communication_Theory/Uses_and_Gratifications",
+   "gold": 3,
+   "pred": 1,
+   "letter_mass": 0.9495594054460526
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Communication_Theory/Uses_and_Gratifications",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.841090589761734
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Costume_History/Gothic",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.5020521134138107
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Costume_History/Gothic",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.8956045359373093
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Environmental_theory_and_collection_of_ideas/Environmentalism_and_survival",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.8935258872807026
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Environmental_theory_and_collection_of_ideas/Environmentalism_and_survival",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.773870125412941
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/European_History/Absolutism_in_Europe",
+   "gold": 4,
+   "pred": 3,
+   "letter_mass": 0.9427416920661926
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/European_History/Absolutism_in_Europe",
+   "gold": 1,
+   "pred": 3,
+   "letter_mass": 0.8784463256597519
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/European_History/Challenges_to_Spiritual_Authority",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.9622897803783417
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/European_History/Revolution_in_France",
+   "gold": 4,
+   "pred": 3,
+   "letter_mass": 0.8387444168329239
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/European_History/Revolution_in_France",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.8536277525126934
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/European_History/World_War_I",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.822471383959055
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/European_History/World_War_I",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9516854956746101
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Exercise_as_it_relates_to_Disease/Can_Exercise_Really_Help_Multiple_Sclerosis%3F",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.5878710225224495
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Exercise_as_it_relates_to_Disease/Physical_activity_effect_on_mental_health_in_people_with_chronic_lower_back_pain",
+   "gold": 1,
+   "pred": 1,
+   "letter_mass": 0.8858044780790806
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Fencing",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.8803172409534454
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/First_Aid/Poisoning",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.8013118281960487
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/First_Aid/Primary_Assessment_%26_Basic_Life_Support",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.90591124817729
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/First_Aid/Primary_Assessment_%26_Basic_Life_Support",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.7909524515271187
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/French_Revolution/Effects",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.8018784672021866
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/French_Revolution/Effects",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.8589759394526482
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Fundamentals_of_Transportation/Introduction",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.8303637430071831
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Fundamentals_of_Transportation/Introduction",
+   "gold": 3,
+   "pred": 3,
+   "letter_mass": 0.7145702689886093
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Fundamentals_of_Transportation/Traffic_Flow",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9730970039963722
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Fundamentals_of_Transportation/Traffic_Flow",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9609697014093399
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/General_Biology/Genetics/DNA,_The_Genetic_Material",
+   "gold": 4,
+   "pred": 3,
+   "letter_mass": 0.846130259335041
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/General_Biology/Genetics/Mutation",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.9267840161919594
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/General_Biology/Genetics/Mutation",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.9278884381055832
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Goats/Introduction",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9606023132801056
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Golf",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.9691559374332428
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Golf",
+   "gold": 2,
+   "pred": 3,
+   "letter_mass": 0.9637703374028206
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/High_School_Biology/Nature_of_Science",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.770870853215456
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/High_School_Biology/Nature_of_Science",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.2981479577720165
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/High_School_Earth_Science/Storms",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9371366780251265
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/High_School_Earth_Science/Storms",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.9721436304971576
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/High_School_Earth_Science/Telescopes",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.8372122906148434
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/High_School_Earth_Science/Telescopes",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.9271199256181717
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/History_of_Islam/Early_Islam",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.9038928374648094
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/History_of_Rail_Transport/Early_Rail_Transportation",
+   "gold": 1,
+   "pred": 1,
+   "letter_mass": 0.932434469461441
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/History_of_Rail_Transport/Early_Rail_Transportation",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.7901162803173065
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/History_of_Technology/Cultural_Determinism",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.885065003298223
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/History_of_Technology/Technological_Determinism",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.8283320665359497
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/How_to_Play_Violin/Bowing",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.9588481858372688
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/How_to_Play_Violin/Bowing",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.8706544302403927
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Paleoanthropology/Bones",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.9375782534480095
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Paleoanthropology/Bones",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.8405546545982361
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Paleoanthropology/Genetics/Introduction",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9827046226710081
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Paleoanthropology/Genetics/Introduction",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9244056046009064
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Paleoanthropology/Oldowan",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.9146303832530975
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Paleoanthropology/Oldowan",
+   "gold": 1,
+   "pred": 1,
+   "letter_mass": 0.7559454664587975
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Sociology/Culture",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9636035561561584
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Sociology/Race_and_Ethnicity",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.9434549100697041
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Sociology/Race_and_Ethnicity",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.6703098192811012
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Sociology/Socialization",
+   "gold": 2,
+   "pred": 3,
+   "letter_mass": 0.5426984578371048
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Sociology/Socialization",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.9361424371600151
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Sociology/Society",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.9048975259065628
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Introduction_to_Sociology/Society",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9533572010695934
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Introductory_Tourism",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.7850824669003487
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Introductory_Tourism",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.8367468975484371
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Learning_Theories/Organizational_Learning:_Influencing_Factors",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.8690129369497299
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Learning_Theories/Organizational_Learning:_Influencing_Factors",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9267444722354412
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Learning_Theories/Post-Modern_Theories",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.870678037405014
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Learning_Theories/Post-Modern_Theories",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.9022314064204693
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Lucid_Dreaming/Induction_Techniques",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.9587168209254742
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Lucid_Dreaming/Induction_Techniques",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9632665449753404
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Lucid_Dreaming/Introduction",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9030975997447968
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Lucid_Dreaming/Introduction",
+   "gold": 2,
+   "pred": 1,
+   "letter_mass": 0.8931998685002327
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Managing_Groups_and_Teams/How_Do_You_Build_High-performing_Virtual_Teams%3F",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.7782182805240154
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Managing_Groups_and_Teams/How_Do_You_Build_High-performing_Virtual_Teams%3F",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.879230085760355
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Managing_Groups_and_Teams/Motivation",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.9670382291078568
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Modern_Photography/Composition",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.4297618381679058
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Modern_Photography/Format",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.6759752668440342
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Modern_Photography/Lenses",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.9425455033779144
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Modern_Photography/Lenses",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.8636271692812443
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Mysticism/What_is_mysticism%3F",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.5091113150119781
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Mysticism/What_is_mysticism%3F",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.4403587058186531
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/New_Zealand_History/Polynesian_Settlement",
+   "gold": 3,
+   "pred": 3,
+   "letter_mass": 0.8480085581541061
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/New_Zealand_History/Polynesian_Settlement",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.8900653719902039
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Origami/Types/Pureland_Origami",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.944652371108532
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Origami/Types/Pureland_Origami",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.8692198544740677
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Pakistani_History/Prehistory/Bronze_Age/Indus_Valley_Civilization",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.8591387532651424
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Pakistani_History/Prehistory/Bronze_Age/Indus_Valley_Civilization",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.7286590524017811
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Peak_Oil:_High_Tide_for_an_Oil_Addicted_World/Personal_Action",
+   "gold": 1,
+   "pred": 1,
+   "letter_mass": 0.7459780126810074
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Peak_Oil:_High_Tide_for_an_Oil_Addicted_World/Personal_Action",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9730481375008821
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Philippine_History/The_Philippine-American_War",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.9046164155006409
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Remembering_the_Templars",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9264001175761223
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Remembering_the_Templars",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.9402787163853645
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Roman_Culture/Medicine",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.9050892367959023
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Roman_Culture/Medicine",
+   "gold": 3,
+   "pred": 1,
+   "letter_mass": 0.9501973018050194
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Sensory_Systems/Visual_System",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.7088999524712563
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Sensory_Systems/Visual_System",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.9138855189085007
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Sikhism",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.925747275352478
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Sikhism",
+   "gold": 1,
+   "pred": 1,
+   "letter_mass": 0.7351429462432861
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Social_and_Cultural_Foundations_of_American_Education/Special_Needs/ADD",
+   "gold": 1,
+   "pred": 3,
+   "letter_mass": 0.6897455230355263
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Social_and_Cultural_Foundations_of_American_Education/Special_Needs/ADD",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.8429096788167953
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Social_and_Cultural_Foundations_of_American_Education/Technology/Role",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9116911757737398
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Social_and_Cultural_Foundations_of_American_Education/Technology/Role",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.975014004856348
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Social_and_Cultural_Foundations_of_American_Education/Technology/Social_Media",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.8010110780596733
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/The_Cold_War/Hungarian_Revolution",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.6878062821924686
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/The_Cold_War/Hungarian_Revolution",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.780635442584753
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/The_Cold_War/Introduction",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.844325453042984
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/The_Organ_Systems/nervous",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.8479723427444696
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/The_Seven_Wonders_of_the_World/The_Great_Pyramid",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.8929367288947105
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/The_Seven_Wonders_of_the_World/The_Great_Pyramid",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.8266400285065174
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/The_Seven_Wonders_of_the_World/The_Temple_of_Artemis",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9279099069535732
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/The_Seven_Wonders_of_the_World/The_Temple_of_Artemis",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.8588128201663494
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Transport/History",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.6976440362632275
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Transport/History",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.750592827796936
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Warfare",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.8943423479795456
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Warfare",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.9548358246684074
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Assyrians",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.9071511030197144
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Assyrians",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9573912099003792
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Babylonians",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.6424902901053429
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Babylonians",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.7337296903133392
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Egyptians",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.3423494603484869
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Egyptians",
+   "gold": 1,
+   "pred": 1,
+   "letter_mass": 0.3025652952492237
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Greeks",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.9358609244227409
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Greeks",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.8906988427042961
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Hebrews",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.940038587898016
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Hebrews",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.8228909522294998
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Norse",
+   "gold": 2,
+   "pred": 3,
+   "letter_mass": 0.8651509582996368
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Norse",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.8994493931531906
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Romans",
+   "gold": 3,
+   "pred": 3,
+   "letter_mass": 0.8344827368855476
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/Romans",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.5354411192238331
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/What_is_a_Civilization%3F",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.9284123424440622
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Ancient_Civilizations/What_is_a_Civilization%3F",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.8933776989579201
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Asia/Bhutan",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.8461072817444801
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Asia/Bhutan",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.9444094467908144
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Asia/Cambodia",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.9517396576702595
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Asia/Cambodia",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.9633337408304214
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Asia/Taiwan",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.8650510832667351
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Asia/Taiwan",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.7547680586576462
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Big_Book_of_Fun_Science_Experiments/Red_cabbage_indicator",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.8878917135298252
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Big_Book_of_Fun_Science_Experiments/Red_cabbage_indicator",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.9414310231804848
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Big_Cats/Lion",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.9701815620064735
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Big_Cats/Lion",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.8788926526904106
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Big_Cats/Meet_The_Cats",
+   "gold": 3,
+   "pred": 2,
+   "letter_mass": 0.5684057660400867
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Big_Cats/Meet_The_Cats",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.8737378492951393
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Big_Cats/Ocelot",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9756787195801735
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Big_Cats/Ocelot",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.967896580696106
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Big_Cats/Tiger",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.8586962521076202
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Big_Cats/Tiger",
+   "gold": 2,
+   "pred": 2,
+   "letter_mass": 0.8739522099494934
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Biology/Cells",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.9658913612365723
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Biology/Cells",
+   "gold": 2,
+   "pred": 3,
+   "letter_mass": 0.9451452046632767
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Biology/Kingdoms/Animals",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.9209208600223064
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Biology/Kingdoms/Animals",
+   "gold": 3,
+   "pred": 4,
+   "letter_mass": 0.6554683893918991
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Biology/Kingdoms/Plants",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9070470929145813
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Biology/Kingdoms/Plants",
+   "gold": 4,
+   "pred": 4,
+   "letter_mass": 0.9404662400484085
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Biology/Origin_of_Life",
+   "gold": 1,
+   "pred": 3,
+   "letter_mass": 0.7503682971000671
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Biology/Origin_of_Life",
+   "gold": 1,
+   "pred": 2,
+   "letter_mass": 0.910258624702692
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Biology/Systems/Circulatory_System",
+   "gold": 4,
+   "pred": 2,
+   "letter_mass": 0.8284475058317184
+  },
+  {
+   "q": 2,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Biology/Systems/Circulatory_System",
+   "gold": 1,
+   "pred": 4,
+   "letter_mass": 0.6707782819867134
+  },
+  {
+   "q": 1,
+   "link": "https://en.wikibooks.org/wiki/Wikijunior:Bugs/Insects_Intro",
+   "gold": 2,
+   "pred": 4,
+   "letter_mass": 0.988403556868434
+  }
+ ]
+}
