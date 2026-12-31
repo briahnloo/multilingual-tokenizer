@@ -15,11 +15,21 @@ bpb = bits per byte. *Two-path* = log(p canonical + p original), a lower bound o
 | `E09_mass_tam_Taml_tied_init.json` | tam_Taml | tied | initialization | 1.118 | 1.218 | 1.118 | 0.854 | 0.0050 | 86.6% | +2.1% |
 | `E09_mass_tel_Telu_tied_init.json` | tel_Telu | tied | initialization | 1.374 | 1.120 | 1.120 | 0.957 | 0.0062 | 72.1% | -6.7% |
 | `E10_mass_amh_Ethi_untied_init.json` | amh_Ethi | hewitt | initialization | 3.306 | 1.741 | 1.741 | 1.741 | 0.0103 | 0.0% | -75.8% |
+| `E10_mass_hye_Armn_untied_init.json` | hye_Armn | hewitt | initialization | 3.525 | 1.261 | 1.261 | 1.261 | 0.0085 | 0.0% | -82.7% |
 | `E10_mass_tam_Taml_untied_init.json` | tam_Taml | hewitt | initialization | 2.079 | 0.854 | 0.854 | 0.854 | 0.0095 | 0.0% | -86.1% |
 | `E10_mass_tel_Telu_untied_init.json` | tel_Telu | hewitt | initialization | 2.804 | 0.957 | 0.957 | 0.957 | 0.0101 | 0.0% | -84.2% |
+| `E11_mass_amh_Ethi_firstpiece_init.json` | amh_Ethi | first | initialization | 2.256 | 4.149 | 2.256 | 1.741 | 0.0031 | 97.7% | +22.3% |
 | `E11_mass_hye_Armn_firstpiece_init.json` | hye_Armn | first | initialization | 1.822 | 5.147 | 1.822 | 1.261 | 0.0004 | 98.8% | +16.2% |
 | `E11_mass_tam_Taml_firstpiece_init.json` | tam_Taml | first | initialization | 1.130 | 2.742 | 1.130 | 0.854 | 0.0020 | 97.1% | +11.3% |
 | `E11_mass_tel_Telu_firstpiece_init.json` | tel_Telu | first | initialization | 1.512 | 3.861 | 1.512 | 0.957 | 0.0022 | 97.1% | +13.2% |
+
+## Belebele by answer letter (Armenian, first 200 questions)
+
+| File | Arm | Accuracy | Share of predictions A / B / C / D | Mean probability on the four letters |
+| --- | --- | --- | --- | --- |
+| `E12_letter_hye_stock.json` | stock | 32.0% | 4% / 24% / 36% / 36% | 0.637 |
+| `E12_letter_hye_tied_trained205k.json` | tied | 19.0% | 4% / 19% / 10% / 66% | 0.855 |
+| `E12_letter_hye_untied_trained205k.json` | hewitt | 19.5% | 2% / 30% / 6% / 62% | 0.773 |
 
 ## Belebele length bias (team's 900-question files, Armenian)
 

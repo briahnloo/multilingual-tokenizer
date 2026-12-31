@@ -1,0 +1,131 @@
+{
+ "lang": "amh_Ethi",
+ "output_rows": "first",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 34801,
+ "positions": 5445,
+ "seconds": 279,
+ "bpb": {
+  "canonical": 2.2555596760433927,
+  "original_path": 4.1490894200890285,
+  "two_path_bound": 2.2555596760433927,
+  "stock": 1.7409871500919891
+ },
+ "original_path_more_likely_share": 0.0,
+ "mass_per_position": {
+  "p_correct": 0.003126150095339928,
+  "new_valid_other": 0.0004508251850790323,
+  "orig_valid_other": 0.0005453721393777128,
+  "new_invalid": 0.9773941588429288,
+  "orig_invalid": 0.018483927311250183
+ },
+ "canonical_tokens_that_are_new": 0.7583103764921947,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.008548534475266933,
+  "spearman_vs_merge_order": 0.19080281257629395,
+  "spearman_vs_byte_length": 0.5021263957023621,
+  "top20": [
+   {
+    "token": " ትውልድ",
+    "merge_rank": 2334,
+    "share": 0.0004
+   },
+   {
+    "token": " ያለበት",
+    "merge_rank": 2315,
+    "share": 0.0004
+   },
+   {
+    "token": " ሰማ",
+    "merge_rank": 2319,
+    "share": 0.0004
+   },
+   {
+    "token": " የሚሆኑ",
+    "merge_rank": 2321,
+    "share": 0.0004
+   },
+   {
+    "token": " የሚከተ",
+    "merge_rank": 2322,
+    "share": 0.0004
+   },
+   {
+    "token": " መቆ",
+    "merge_rank": 2325,
+    "share": 0.0004
+   },
+   {
+    "token": " ሙከራ",
+    "merge_rank": 2327,
+    "share": 0.0004
+   },
+   {
+    "token": " ለሕ",
+    "merge_rank": 2328,
+    "share": 0.0004
+   },
+   {
+    "token": " ዘመቻ",
+    "merge_rank": 2330,
+    "share": 0.0004
+   },
+   {
+    "token": " ፕሮግራም",
+    "merge_rank": 2309,
+    "share": 0.0004
+   },
+   {
+    "token": " ክብር",
+    "merge_rank": 2337,
+    "share": 0.0004
+   },
+   {
+    "token": " ወዘተ",
+    "merge_rank": 2344,
+    "share": 0.0004
+   },
+   {
+    "token": " ሁለተኛ",
+    "merge_rank": 2348,
+    "share": 0.0004
+   },
+   {
+    "token": " ባን",
+    "merge_rank": 2350,
+    "share": 0.0004
+   },
+   {
+    "token": " ምክትል",
+    "merge_rank": 2352,
+    "share": 0.0004
+   },
+   {
+    "token": " ጥር",
+    "merge_rank": 2354,
+    "share": 0.0004
+   },
+   {
+    "token": " ትግ",
+    "merge_rank": 2356,
+    "share": 0.0004
+   },
+   {
+    "token": " ደም",
+    "merge_rank": 2279,
+    "share": 0.0004
+   },
+   {
+    "token": " ይታወቃል",
+    "merge_rank": 2258,
+    "share": 0.0004
+   },
+   {
+    "token": " ቢያ",
+    "merge_rank": 2259,
+    "share": 0.0004
+   }
+  ]
+ }
+}

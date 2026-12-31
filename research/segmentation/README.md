@@ -19,6 +19,23 @@ the extended tokenizers are rebuilt from the committed `merges.json` files with
 4. **Scoring artifacts.** Do extended models pick Belebele answers by length, and does an
    answer-letter format remove the tokenizer from the score?
 
+## Findings so far (see `results/SUMMARY.md` for every number)
+
+- **Tied mean initialization damages the model before training, in every language tested.** On the
+  best available segmentation it is worse than stock by +0.48 bpb (Armenian), +0.28 (Amharic),
+  +0.26 (Tamil) and +0.16 (Telugu); 72–97% of misplaced next-token probability sits on new tokens.
+- **Separate output rows set to the mean of all original output rows (Hewitt 2021) remove that cost
+  exactly**: the original-path score equals stock to three decimals in all four languages.
+  Copying each new token's first-piece output row (Linder 2025) is worse than tied (+0.28 to +0.56).
+- **Scoring rule can reverse a comparison.** After the same 205K-token Stage 1, tied beats untied on the
+  canonical path (1.470 vs 1.577 bpb) but loses on the two-path bound (1.467 vs 1.352).
+- **Belebele comprehension loss is on the input side.** Scored by answer letter (identical tokens under
+  both vocabularies), stock gets 32.0% of 200 Armenian questions (above chance, p = 0.015); both
+  trained extended models get 19%, untied included (McNemar p ≤ 0.003).
+- **Extended models choose cloze answers by length more** (team's 900-question files): 51–69% pick the
+  fewest-token option against 41–45% for original-vocabulary models; adjusting for length does not
+  close the gap.
+
 ## Layout
 
 | Path | What it is |
@@ -48,6 +65,7 @@ the extended tokenizers are rebuilt from the committed `merges.json` files with
 | E10 | Untied (Hewitt) at initialization | All four languages | `E10_mass_<lang>_untied_init.json` |
 | E11 | First-piece output rows at initialization | All four languages | `E11_mass_<lang>_firstpiece_init.json` |
 | E12 | Answer-letter Belebele | Armenian, first 200 questions: stock, tied trained, untied trained | `E12_letter_hye_*.json` |
+| R2 | First pilot (Dec 30) | Superseded by E07 and E08; kept for provenance | `round2_pilot/` |
 
 ## Reproduce
 

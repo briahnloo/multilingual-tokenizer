@@ -1,0 +1,131 @@
+{
+ "lang": "hye_Armn",
+ "output_rows": "hewitt",
+ "rows": "initialization",
+ "passages": 40,
+ "bytes": 37238,
+ "positions": 5203,
+ "seconds": 314,
+ "bpb": {
+  "canonical": 3.525369670275683,
+  "original_path": 1.261207983077126,
+  "two_path_bound": 1.261207983077126,
+  "stock": 1.2612085553242491
+ },
+ "original_path_more_likely_share": 1.0,
+ "mass_per_position": {
+  "p_correct": 0.008486343801699082,
+  "new_valid_other": 1.083961737063554e-08,
+  "orig_valid_other": 0.14290344047111417,
+  "new_invalid": 3.2450429661304314e-05,
+  "orig_invalid": 0.8485910529480195
+ },
+ "canonical_tokens_that_are_new": 0.8272150682298673,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.004885345231741667,
+  "spearman_vs_merge_order": 0.2893911302089691,
+  "spearman_vs_byte_length": 0.20235884189605713,
+  "top20": [
+   {
+    "token": " մայրաքաղաք",
+    "merge_rank": 3271,
+    "share": 0.0002
+   },
+   {
+    "token": "երձ",
+    "merge_rank": 1601,
+    "share": 0.0002
+   },
+   {
+    "token": "անման",
+    "merge_rank": 1602,
+    "share": 0.0002
+   },
+   {
+    "token": " արձան",
+    "merge_rank": 1604,
+    "share": 0.0002
+   },
+   {
+    "token": "пւ",
+    "merge_rank": 1605,
+    "share": 0.0002
+   },
+   {
+    "token": " մլ",
+    "merge_rank": 1607,
+    "share": 0.0002
+   },
+   {
+    "token": " նախաձ",
+    "merge_rank": 1608,
+    "share": 0.0002
+   },
+   {
+    "token": "ենդ",
+    "merge_rank": 1609,
+    "share": 0.0002
+   },
+   {
+    "token": " սույն",
+    "merge_rank": 1610,
+    "share": 0.0002
+   },
+   {
+    "token": "որմ",
+    "merge_rank": 1611,
+    "share": 0.0002
+   },
+   {
+    "token": " տիր",
+    "merge_rank": 1599,
+    "share": 0.0002
+   },
+   {
+    "token": " գումար",
+    "merge_rank": 1614,
+    "share": 0.0002
+   },
+   {
+    "token": " աղջ",
+    "merge_rank": 1615,
+    "share": 0.0002
+   },
+   {
+    "token": " կարգով",
+    "merge_rank": 1616,
+    "share": 0.0002
+   },
+   {
+    "token": " դոլ",
+    "merge_rank": 1617,
+    "share": 0.0002
+   },
+   {
+    "token": "ծառայ",
+    "merge_rank": 1618,
+    "share": 0.0002
+   },
+   {
+    "token": " երեկ",
+    "merge_rank": 1619,
+    "share": 0.0002
+   },
+   {
+    "token": " տեղում",
+    "merge_rank": 2663,
+    "share": 0.0002
+   },
+   {
+    "token": "աքնն",
+    "merge_rank": 1622,
+    "share": 0.0002
+   },
+   {
+    "token": "ինական",
+    "merge_rank": 1588,
+    "share": 0.0002
+   }
+  ]
+ }
+}
