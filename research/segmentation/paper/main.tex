@@ -1,6 +1,6 @@
-% Two Sides of a New Token -- draft, December 31, 2026.
-% Build: latexmk -pdf main.tex   (tables: python scripts/make_tables.py; figures: python ../src/make_figures.py --paper)
-% Review mode prints line numbers and "Anonymous ACL submission". For the final version use \usepackage[final]{acl}.
+% Two Sides of a New Token -- draft 2, December 31, 2026.
+% Build: ./make.sh  (writes tables/*.tex and tables/numbers.tex from ../results, figures from ../src/make_figures.py)
+% Review mode prints line numbers and "Anonymous ACL submission". For a named version use \usepackage[final]{acl}.
 \documentclass[11pt]{article}
 \usepackage[review]{acl}
 \usepackage{times}
@@ -10,7 +10,6 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{multirow}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{url}
@@ -18,8 +17,9 @@
 \newcommand{\bpb}{bpb}
 \newcommand{\Vorig}{\mathcal{V}_{\mathrm{orig}}}
 \graphicspath{{figures/}}
+\input{tables/numbers.tex}
 
-\title{Two Sides of a New Token: Output Rows Explain the Loss Gap\\and Input Rows the Comprehension Gap in Vocabulary Extension}
+\title{Two Sides of a New Token: Output Rows Cost Loss,\\Input Rows Cost Comprehension in Vocabulary Extension}
 
 \author{Anonymous ACL submission}
 
@@ -27,117 +27,108 @@
 \maketitle
 
 \begin{abstract}
-Extending a pretrained model's vocabulary with continued-BPE tokens can match the original vocabulary's loss while lowering reading comprehension. We separate the two places a new token enters the model. On the output side, Qwen3-0.6B ties its embeddings, so a new token initialized as the mean of its pieces also receives that mean as its output row. Before any training this costs 0.16 to 0.48 bits per byte in Armenian, Amharic, Tamil and Telugu, with up to 97\% of next-token probability on new tokens that do not match the text. Separate output rows set to the mean of all original output rows remove the cost exactly; copying each token's first piece makes it worse. On the input side, we compare the extended model with the original model at every text position where both have read the same bytes. After a new token their top predictions agree only 26\% of the time, and language-model training of the new rows moves the model further from the original, not closer. Training only the new input rows to reproduce the original model's predictions raises agreement to 67\% and answer-letter Belebele accuracy from 19\% to 26.5\% (original model: 32\%), at a cost of 0.02 to 0.035 bits per byte. We also show that the paper-standard canonical-path score and a two-segmentation bound rank tied and untied models in opposite order. All experiments run on CPU at a tenth of a typical adaptation budget, so we frame them as a mechanism study to be confirmed at scale.
+Vocabulary extension can match the original vocabulary's loss and still lower reading comprehension. We separate the two places a new token enters a model with tied embeddings, using Qwen3-0.6B extended with 4,096 continued-BPE tokens. On the output side, mean-of-pieces initialization also fixes the new output rows, and before any training this costs 0.16 to 0.48 bits per byte in Armenian, Amharic, Tamil and Telugu. Untied output rows set to the mean of all original rows remove the cost, as a bound of \citet{hewitt-2021-initializing} predicts. On the input side, at positions where both models have read the same text, the extended model's top prediction matches the original model's only 26\% of the time, and language-model training of the new rows widens the gap. Comprehension follows the input side: on Armenian Belebele scored by answer letter, whose tokens are identical in both vocabularies, every extended model falls to chance once letter bias is removed (\LetterUntiedPC--\LetterTiedPC\% against \LetterStockPC\%), whether its output rows are tied or not. Training only the new input rows to reproduce the original model's predictions raises next-token agreement to 67\% at a cost of 0.02 to 0.035 bits per byte, but leaves comprehension at chance, so restoring local predictions is not enough. All runs use a tenth of a typical adaptation budget on CPU; code and result files are released.
 \end{abstract}
 
 \section{Introduction}
 
-Vocabulary extension appends target-language tokens to a pretrained tokenizer, initializes their embeddings from the pieces they replace, and adapts the model \citep{purason-etal-2026-teaching,smith-etal-2026-inplace}. It is usually judged by language-model loss in bits per byte. A recent study of Qwen3-0.6B \citep{qwen3-2025} in Armenian and Telugu found that the extended model ties the original vocabulary on held-out loss at equal compute but scores 4.1 points lower on Armenian Belebele \citep{anonymous-2027-fewer,bandarkar-etal-2024-belebele}. Matched loss and lower comprehension call for a mechanism.
+Vocabulary extension appends target-language tokens to a pretrained tokenizer, initializes their embeddings from the pieces they replace, and adapts the model \citep{purason-etal-2026-teaching,smith-etal-2026-inplace}. It is usually judged by loss. For Qwen3-0.6B \citep{qwen3-2025} in Armenian, a recent study found that an extended model ties the original vocabulary on held-out bits per byte (\bpb) at equal compute but scores 4.1 points lower on Belebele \citep{anonymous-2027-fewer,bandarkar-etal-2024-belebele}. This paper asks why.
 
-A new token touches the model twice. Its \emph{input row} is what the transformer reads when the token appears in the text. Its \emph{output row} scores the token as a candidate next token. Mean-of-pieces initialization is a statement about the input side, but in a model with tied embeddings it also fixes the output side. We ask which side explains which symptom, and we answer with measurements that isolate one side at a time:
+A new token enters the model twice. Its \emph{input row} is what the transformer reads when the token appears in the text; its \emph{output row} scores the token as a possible next token. Mean-of-pieces initialization is designed for the input side, but in a model with tied embeddings it also sets the output side. We measure the two sides separately and find that they explain different symptoms:
 
-\begin{enumerate}
+\begin{itemize}
 \setlength\itemsep{0pt}
-\item \textbf{Output side at initialization} (\S\ref{sec:res-init}). In four languages, tied mean initialization costs 0.16 to 0.48 \bpb\ before training, with most next-token probability placed on new tokens that do not match the text. Untied output rows set to the mean of all original output rows \citep{hewitt-2021-initializing} remove the cost to three decimals. Copying the first piece's output row \citep{linder-2025-vocabulary} costs more than tying.
-\item \textbf{Scoring rule} (\S\ref{sec:res-score}). Every new token splits into original tokens, so a string has at least two valid segmentations. Scoring only the canonical one ranks tied above untied after training; a two-path bound reverses the ranking, with non-overlapping 95\% intervals on 120 passages.
-\item \textbf{Input side} (\S\ref{sec:res-probe}). At positions where both models have read the same bytes, the extended model's predictions over the original vocabulary diverge from the original model's, and ordinary training of the new rows increases the divergence.
-\item \textbf{An input-only repair} (\S\ref{sec:res-distill}). Distilling the new input rows toward the original model's predictions, the input step of \citet{linder-2025-vocabulary}, recovers more than half of the Belebele drop under an answer-letter format whose scored tokens are identical across vocabularies.
-\end{enumerate}
+\item \textbf{Loss comes from the output side} (\S\ref{sec:res-init}). Tied mean initialization costs 0.16 to 0.48 \bpb\ before training in four languages. Separate output rows at the mean of all original rows cost nothing measurable; copying the first piece's row costs more than tying.
+\item \textbf{Comprehension comes from the input side} (\S\ref{sec:res-probe}). Where both models have read the same bytes, the extended model predicts differently from the original, and ordinary training of the new rows makes the difference larger. Under answer-letter scoring, whose scored tokens are the same in both vocabularies, tied and untied trained models are at chance once letter bias is removed.
+\item \textbf{Restoring local predictions is not enough} (\S\ref{sec:res-distill}). Distilling the new input rows toward the original model, the input step of \citet{linder-2025-vocabulary}, raises next-token agreement from 26\% to 67\%, but bias-corrected comprehension does not move.
+\item \textbf{Scoring matters} (\S\ref{sec:res-score}). The canonical-path score and a bound that also credits the original segmentation rank tied and untied models in opposite order.
+\end{itemize}
 
 \section{Related Work}
 
-\paragraph{Initializing new embeddings.} Mean-of-pieces initialization is standard for append-only extension \citep{purason-etal-2026-teaching,smith-etal-2026-inplace}; FOCUS uses overlapping-token embeddings \citep{dobler-de-melo-2023-focus}, and \citet{mundra-etal-2024-empirical} argue for initializing inside the convex hull of existing embeddings. \citet{hewitt-2021-initializing} observes that a new output row far from existing rows can capture much of the softmax mass, and recommends the average of existing rows. \citet{joshi-etal-2026-beyond} compare more than 20 initializers and find that loss at initialization does not predict loss after training. \citet{smith-etal-2026-inplace} report a drop after swapping vocabularies with tied mean initialization but do not separate input and output effects. \citet{linder-2025-vocabulary} initializes new output rows from the first constituent token and distills new input rows with a KL loss against the original model at aligned positions, for code tokens in a 7B code model. AweDist \citep{dobler-etal-2025-token} distills input rows by matching hidden states. \citet{mehta-etal-2026-defragmenting} initialize from activations and select tokens by interpretability criteria. We study the tied, untied and first-piece output rules side by side, and apply Linder's KL step to 4,096 tokens of one low-resource script with the output side held exactly at the original model.
+\paragraph{Initializing new rows.} Append-only extension usually sets each new row to the mean of its pieces \citep{purason-etal-2026-teaching,smith-etal-2026-inplace}; alternatives use overlapping tokens \citep{dobler-de-melo-2023-focus}, the convex hull of existing embeddings \citep{mundra-etal-2024-empirical}, or model activations \citep{mehta-etal-2026-defragmenting}. \citet{joshi-etal-2026-beyond} compare more than 20 initializers, with separate rules for input and output rows, and find that loss at initialization does not predict loss after training. \citet{smith-etal-2026-inplace} report a 5.8-point drop on an eight-benchmark mean right after swapping a tied model's vocabulary, without separating input and output effects. For output rows, \citet{hewitt-2021-initializing} shows that new rows at the mean of all existing rows bound the change to the old distribution, and \citet{linder-2025-vocabulary} copies the first constituent's row.
 
-\paragraph{How models read multi-token words.} \citet{kaplan-etal-2025-tokens} show that models assemble words split into several tokens in early and middle layers, and \citet{mehta-etal-2026-defragmenting} describe the same progressive ``detokenization''. A mean-of-pieces input row skips that assembly, which motivates our reading probe.
+\paragraph{Distilling new rows.} \citet{linder-2025-vocabulary} trains new input rows with a KL loss against the original model at aligned positions, for code tokens in a 7B code model; AweDist \citep{dobler-etal-2025-token} matches hidden states instead. ALM \citep{minixhofer-etal-2025-universal} distills across arbitrary tokenizers by comparing the likelihoods of aligned text chunks, since next-token distributions over different vocabularies cannot be compared directly. After append-only extension they can, because the original vocabulary is a subset of the new one.
 
-\paragraph{Scoring.} \citet{cao-rimell-2021-evaluate} argue for evaluating language models on the marginal likelihood over tokenizations, and \citet{chirkova-etal-2023-marginalize} find the gap to the canonical path small in most cases for models trained on one segmentation. Extended models are a case where it is not small. For multiple choice, summed log-probability favors short or frequent answers \citep{holtzman-etal-2021-surface}, and OLMES \citep{gu-etal-2025-olmes} evaluates both cloze and answer-letter formats because small models often cannot yet use the letter format.
+\paragraph{Reading and scoring.} Models assemble words split into several tokens in their early and middle layers \citep{kaplan-etal-2025-tokens,mehta-etal-2026-defragmenting}; a single mean-of-pieces row bypasses that assembly. \citet{cao-rimell-2021-evaluate} argue for scoring the marginal likelihood over tokenizations, and \citet{chirkova-etal-2023-marginalize} find the gap to the canonical path below 0.5\% in most cases for models trained on one segmentation. In multiple choice, summed log-probability favors short answers \citep{holtzman-etal-2021-surface}, OLMES evaluates both cloze and letter formats because small models often cannot use letters \citep{gu-etal-2025-olmes}, and models carry a prior toward particular option letters \citep{zheng-etal-2024-large}.
 
 \section{Setup}
 \label{sec:setup}
 
-\paragraph{Models.} We start from Qwen3-0.6B (151,669 tokens, tied embeddings). For each of Armenian, Amharic, Tamil and Telugu we append the 4,096 continued-BPE merges released with \citet{anonymous-2027-fewer}; every new token decomposes exactly into original tokens. New input rows are the mean of the pieces' rows, as in that study.
+\paragraph{Models.} We start from Qwen3-0.6B (151,669 tokens, tied embeddings) and append, for each of Armenian, Amharic, Tamil and Telugu, the 4,096 continued-BPE merges released with \citet{anonymous-2027-fewer}. Every new token decomposes exactly into original tokens, and its input row is the mean of theirs. We compare three output-row rules. \emph{Tied}: the output row is the input row, as released. \emph{Hewitt}: embeddings are untied and every new output row is the mean of all original output rows. \emph{First piece}: untied, and each new output row copies its first piece's row.
 
-\paragraph{Output rows.} \emph{Tied}: the output row is the input row (the released recipe). \emph{Hewitt}: the embeddings are untied and every new output row is the mean of all original output rows. \emph{First piece}: untied, and each new output row copies the output row of the token's first piece.
+\paragraph{Training.} We reproduce the new-rows variant of Stage~1 in \citet{anonymous-2027-fewer}, which trains only the appended rows with the transformer frozen, at a tenth of its budget: 200 AdamW steps of 4 sequences of 256 extended tokens (205K tokens), learning rate $10^{-3}$, 20 warmup steps and linear decay, on FineWeb-2 Armenian \citep{penedo-etal-2025-fineweb2} with every document that contains a Belebele passage sentence removed. Untied models train new input and output rows. A replicate starts the data stream 20,000 documents later. Only Armenian is trained.
 
-\paragraph{Training.} The new-rows variant of Stage~1 in \citet{anonymous-2027-fewer} trains only the appended rows with the transformer frozen. We reproduce it on CPU with 200 AdamW steps of 4 sequences of 256 extended tokens (205K tokens, about a tenth of the original 2.0M), learning rate $10^{-3}$, 20 warmup steps and linear decay, on FineWeb-2 Armenian \citep{penedo-etal-2025-fineweb2} with every document that contains a Belebele passage line removed. Untied models train new input and output rows. Training runs only for Armenian; the other languages are measured at initialization.
-
-\paragraph{Bits per byte on two paths.} Let $s_c$ be the canonical extended segmentation of a passage $x$ and $s_o$ its original segmentation, which uses only original tokens and is also valid under the extended vocabulary. We report bits per byte on $s_c$, on $s_o$, and on the two-path bound
+\paragraph{Bits per byte on two paths.} Every passage $x$ has its canonical extended segmentation $s_c$ and its original segmentation $s_o$, which is also valid under the extended vocabulary. We report \bpb\ on $s_c$, on $s_o$, and on the two-path bound
 \begin{equation}
 \log p_2(x) = \log\big(p(s_c) + p(s_o)\big) \le \log \textstyle\sum_s p(s),
 \end{equation}
-a lower bound on the marginal likelihood, so its \bpb\ is an upper bound on the marginal \bpb. Passages are the first 600 characters of Belebele passages (40 per language, 120 for the Armenian reruns), and 95\% intervals come from 2,000 bootstrap resamples of passages. At each canonical position we also split next-token probability into the correct token, other tokens consistent with the upcoming bytes, and tokens that do not match the text, separately for new and original tokens.
+which lower-bounds the marginal likelihood. Passages are the first 600 characters of Belebele passages, 40 per language and 120 for the trained Armenian arms, with 95\% intervals from 2,000 bootstrap resamples of passages. At each canonical position we also measure how much next-token probability falls on new tokens that do not match the upcoming text.
 
-\paragraph{Reading probe.} With continued BPE every boundary between extended tokens is also a boundary between original tokens, so at each of them both models have read the same bytes. There we compare the extended model's next-token distribution, renormalized over the original vocabulary $\Vorig$, with the original model's:
+\paragraph{Reading probe.} With continued BPE, every boundary between extended tokens is also a boundary between original tokens, so at each one both models have read exactly the same bytes. There we compute
 \begin{equation}
 \mathrm{KL}_b = \mathrm{KL}\big(p_{\mathrm{orig}}(\cdot \mid x_{<b}) \,\|\, \tilde p_{\mathrm{ext}}(\cdot \mid x_{<b})\big),
 \end{equation}
-and their top-1 agreement. Restricting to $\Vorig$ makes the probe depend on input rows only, so tied and untied models at initialization are the same arm. We split positions by whether the extended model's last input token is new.
+where $\tilde p_{\mathrm{ext}}$ is the extended model's distribution renormalized over the original vocabulary $\Vorig$, and the two models' top-1 agreement. Restricting to $\Vorig$ makes the probe depend only on input rows. We split positions by whether the extended model's last input token is new.
 
-\paragraph{Answer-letter Belebele.} The released evaluation scores each option by summed (or per-byte) log-probability of its text, which depends on how the text is tokenized. We show the passage, question and four options labelled A to D, end with ``Answer:'', and take the highest logit among the four letter tokens. These tokens are identical under every vocabulary. We use the first 200 Armenian questions and compare arms with a two-sided exact McNemar test.
+\paragraph{Answer-letter Belebele.} The released evaluation scores the text of each option, which depends on how the text is tokenized. We instead show the passage, question and four options labelled A to D, end with ``Answer:'', and take the highest logit among the four letter tokens, which are the same tokens in both vocabularies. We use all 900 Armenian questions, compare arms with a two-sided exact McNemar test, and also report accuracy after subtracting each letter's mean log-probability over all questions, a simple correction for letter prior in the spirit of \citet{zheng-etal-2024-large}.
 
 \section{Results}
 
-\subsection{The tied output side costs loss before training}
+\subsection{The tied output side costs loss}
 \label{sec:res-init}
 
 \input{tables/init.tex}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig1_init_cost.pdf}
-\caption{Bits per byte above the original model before training, best of two segmentations (Table~\ref{tab:init}). Hewitt-style output rows reproduce the original model exactly.}
-\label{fig:init}
-\end{figure}
+Before any training, the tied extended model is 0.16 to 0.48 \bpb\ worse than the original model on the better of its two segmentations (Table~\ref{tab:init}). In Armenian it places 97\% of next-token probability on new tokens that do not match the text and 0.1\% on the correct token. The misplaced mass is spread thinly: the 20 most-favored new tokens hold 2\% of it, and it is unrelated to merge order (Spearman $\rho=-0.08$).
 
-Table~\ref{tab:init} and Figure~\ref{fig:init} show the extended model before any training. With tied rows, the extended model is worse than the original model by 0.16 to 0.48 \bpb\ on the better of its two segmentations. In Armenian the model puts 97\% of its next-token probability on new tokens that do not match the text, and only 0.1\% on the correct token. The misplaced mass is spread thinly: the 20 most-favored new tokens hold 2\% of it, and it is unrelated to merge order (Spearman $\rho=-0.08$). So the damage is not a few bad tokens. A plausible reading is that 4,096 output rows, each scoring like an average of its pieces, together outscore the true continuation.
+Hewitt's argument explains both the failure and the fix. By Jensen's inequality, a new output row $\bar e$ that averages rows $e_1,\dots,e_m$ has $\exp(h^\top \bar e) \le \frac{1}{m}\sum_{j} \exp(h^\top e_j)$ for any hidden state $h$. If $\bar e$ averages all $n=|\Vorig|$ original rows, each of the $k$ new tokens adds at most $Z/n$ to the original partition function $Z$, so the loss of any original token rises by at most $\log(1 + k/n) = 0.027$ nats. Measured on the original segmentation, the Hewitt models' cost is zero to three decimals in all four languages. A tied row averages only its own pieces, so its logit can approach that of a likely piece, and thousands of such tokens together outscore the true continuation. A first-piece row inherits its piece's full logit, and hundreds of new tokens share each first piece, so it is worse still (+0.28 to +0.56 \bpb; Figure~\ref{fig:init} in the appendix).
 
-Hewitt rows remove the cost. Their original-path score equals the original model's to three decimals in all four languages, as expected: new output rows at the mean of the original rows have nearly equal, small logits, so on the original path the model is the original model. First-piece rows are worse than tied in every language (+0.28 to +0.56 \bpb), with 97--99\% of probability on mismatching new tokens. Hundreds of new tokens share a first piece, and each inherits that piece's full logit.
-
-\subsection{The scoring rule can reverse a comparison}
-\label{sec:res-score}
-
-\input{tables/trained.tex}
-
-After 205K tokens of Stage~1 training in Armenian (Table~\ref{tab:trained}), the tied model is better on the canonical path that the released study reports (+0.238 against +0.357 \bpb\ above the original model), and the untied model is better on the two-path bound (+0.096 against +0.231). The 95\% intervals do not overlap in either column. Untied training keeps much of the original model's skill on the original segmentation, which only the two-path score credits. Comparisons between extension recipes should therefore report a score that does not privilege one segmentation, or at least both paths.
-
-After training, 69\% of next-token probability still sits on mismatching new tokens in both arms. This is ordinary uncertainty, not leftover absorption: 83\% of correct next tokens are new, and new tokens receive 72\% of the wrong-guess mass.
-
-\subsection{The extended model reads differently, and training widens the gap}
+\subsection{Training does not repair how the model reads}
 \label{sec:res-probe}
 
 \input{tables/probe.tex}
 
-At initialization, after a new token, the extended model's best guess over original tokens matches the original model's only 26\% of the time, with a KL of 1.84 nats (Table~\ref{tab:probe}). The divergence spreads to later positions: even after an original token, KL is 0.71 nats, because new tokens earlier in the context are already misread. A mean-of-pieces vector is not a substitute for the pieces in sequence.
+After a new token, the extended model's best guess over original tokens matches the original model's only 26\% of the time at initialization (Table~\ref{tab:probe}). The divergence carries forward: even after an original token, KL is 0.71 nats, because earlier new tokens in the context are already misread. Stage~1 training widens the gap, by 14--20\% after new tokens and 74--96\% after original tokens. Language-model loss rewards predicting the canonical next token, and the new rows can lower it without the model learning to read new tokens the way it read their pieces.
 
-Stage~1 training does not close this gap; it widens it, by 14--20\% after new tokens and 74--96\% after original tokens. Language-model loss rewards predicting the canonical next token, and the new output rows can learn to do so without the new input rows learning to read like the original model. At the final position of the answer-letter prompts, last-layer cosine similarity with the original model is 0.86--0.88 for all three arms.
+\input{tables/trained.tex}
 
-\paragraph{Comprehension.} Under answer-letter scoring the original model scores 32.0\% (above chance, binomial $p=0.015$), and both trained models score 19.0--19.5\% ($p\le0.003$ against the original model), answering D on 62--66\% of questions. Because the scored tokens are identical across vocabularies, this drop comes from reading the passage, not from scoring the answer. Untying the output rows does not help it (19.5\% vs.\ 19.0\%). Cloze scoring adds a separate length artifact: in the 900-question predictions released with \citet{anonymous-2027-fewer}, extended models choose the option with the fewest tokens 51--69\% of the time, against 41--45\% for original-vocabulary models, and the new-rows model's deficit remains after adjusting for answer length (25.9\% vs.\ 29.2\%, $p=0.044$).
+Comprehension follows the probe, not the loss. Scored by answer letter (Table~\ref{tab:trained}), the original model reaches \LetterStock\% on the 900 Armenian questions, and the tied and untied trained models \LetterTied\% and \LetterUntied\%. Much of the extended models' raw deficit is a letter prior: they answer D on \DShareRange\% of questions, against \DShareStock\% for the original model. After subtracting each letter's mean log-probability, the original model keeps \LetterStockPC\% (above chance, $p<0.001$), while the tied and untied models fall to \LetterTiedPC\% and \LetterUntiedPC\%, indistinguishable from chance and below the original model (McNemar $p$ = \ExtVsStockPCRange\ across the extended arms). Because the scored tokens are the same in every vocabulary, the loss comes from reading the passage, and untying the output rows does not change it.
 
-\subsection{Distilled input rows recover most of the reading gap}
+Cloze scoring adds a separate artifact. In the 900-question predictions released with \citet{anonymous-2027-fewer}, extended models choose the option with the fewest tokens 51--69\% of the time, against 41--45\% for original-vocabulary models; the new-rows model's deficit survives an adjustment for answer length (25.9\% vs.\ 29.2\%, $p=0.044$).
+
+\subsection{Restoring local predictions does not restore comprehension}
 \label{sec:res-distill}
 
-We train only the new input rows to minimize the mean of $\mathrm{KL}_b$ over shared boundaries, with the original model reading the original segmentation as the teacher and Hewitt output rows frozen, so that the output side stays exactly the original model's. Training uses 200 steps of 4 FineWeb-2 chunks of about 800 characters (215K extended tokens; the same text is 625K original tokens) and takes 59 CPU minutes; the training KL falls from 1.33 to 0.51 nats. A second stage then freezes the distilled input rows and trains the new output rows on the same 205K tokens as the other arms.
+We train only the new input rows to minimize the mean $\mathrm{KL}_b$ over shared boundaries, with the original model reading the original segmentation as teacher and Hewitt output rows frozen, so the output side is exactly the original model's. Training uses 200 steps of four FineWeb-2 chunks of about 800 characters (215K extended tokens; the same text is 625K original tokens) and takes 59 CPU minutes. A second stage then freezes these input rows and trains the new output rows on the same 205K tokens as the other arms.
 
-On held-out Belebele passages, KL after a new token falls from 1.84 to 0.71 nats and top-1 agreement rises from 26\% to 67\% (Table~\ref{tab:probe}). Answer-letter accuracy rises to 26.5\%, 7 to 7.5 points above the language-model-trained arms (McNemar $p=0.024$ against tied, $0.034$ against untied) and not significantly below the original model ($p=0.24$); it is, however, not significantly above chance ($p=0.34$), and the model still answers D on 53\% of questions. The second stage changes no answer, as it cannot: letter scores depend only on the hidden state and on the original letter rows. Its loss is 0.021 \bpb\ above joint untied training on the canonical path (95\% paired interval 0.014--0.027) and 0.035 above it on the two-path bound (Figure~\ref{fig:tradeoff}).
+Distillation does what it is trained to do. On held-out passages, KL after a new token falls from 1.84 to 0.71 nats and top-1 agreement rises from 26\% to 67\% (Table~\ref{tab:probe}). Raw answer-letter accuracy rises to \LetterDistilled\%, above the tied arm ($p\DistVsTiedP$) though not the untied one ($p\DistVsUntiedP$). After letter-bias correction, however, the distilled model scores \LetterDistilledPC\%, the same as the tied and untied arms ($p\DistVsTiedPCP$ and $p\DistVsUntiedPCP$) and still at chance (Figure~\ref{fig:tradeoff}). On the replicate data slice the corrected scores are \LetterDistilledRepPC\% distilled and \LetterTiedRepPC\% tied ($p\RepPCP$). Distillation therefore removes most of the letter bias but not the comprehension loss. One in three positions after a new token is still predicted differently, and a reading-comprehension question depends on hundreds of such positions in one passage, so near-complete agreement may be required; adapting the transformer itself, as in the full-budget study's second stage, is the other candidate.
+
+The second stage changes no letter choice, as it cannot: the choice depends only on the hidden state and the original letter rows. Its loss is 0.021 \bpb\ above joint untied training on the canonical path (paired 95\% interval 0.014--0.027) and 0.035 above on the two-path bound.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig4_loss_vs_belebele.pdf}
-\caption{Loss against comprehension in Armenian after new-row training: two-path \bpb\ above the original model (120 passages) and answer-letter Belebele accuracy (200 questions).}
+\caption{Loss and comprehension in Armenian after new-row training: two-path \bpb\ above the original model (120 passages) and answer-letter Belebele accuracy on 900 questions, raw (open) and after letter-bias correction (filled). Dashed: chance.}
 \label{fig:tradeoff}
 \end{figure}
 
+\subsection{The scoring rule can reverse a comparison}
+\label{sec:res-score}
+
+On the canonical path that the released study reports, tied training beats untied (+0.238 against +0.357 \bpb\ above the original model; Table~\ref{tab:trained}). On the two-path bound the order reverses (+0.231 against +0.096), and the intervals do not overlap in either column. Untied training keeps the original model's skill on the original segmentation, which only the second score credits. The gap between the two scores is far larger than the 0.5\% that \citet{chirkova-etal-2023-marginalize} found for models trained on one segmentation, so comparisons between extension recipes should report both scores, or a marginal estimate.
+
 \section{Discussion}
 
-The two symptoms of vocabulary extension have different sources. Loss at initialization is mostly an output-side problem created by tying, and it has an exact, free fix. Comprehension is an input-side problem that language-model training of new rows does not solve, because that objective can be met by learning to predict new tokens rather than by learning to read them. A recipe tuned on loss alone can therefore keep losing comprehension, which is the pattern reported for the full-budget models \citep{anonymous-2027-fewer}. Two practical consequences follow. Extension studies with tied embeddings should untie new output rows, or at least report the original-path score, before attributing a loss gap to the vocabulary. And they should measure comprehension in a format whose scored tokens do not change with the vocabulary, or the measurement mixes reading and scoring.
+Loss and comprehension fail on different sides of a new token. The loss cost at initialization is an output-side artifact of tying, with an exact and free fix: untie the new output rows and set them to the mean of the original rows. This may account for part of the zero-shot drop that \citet{smith-etal-2026-inplace} report for a tied model. The comprehension cost is an input-side problem that language-model training of the new rows does not solve, because that objective can be met by learning to predict new tokens rather than to read them. A recipe tuned on loss can therefore keep losing comprehension, as the full-budget models of \citet{anonymous-2027-fewer} do. Distillation shows that matching the original model's next-token predictions is a tractable target, but at this budget the 67\% agreement it reaches is not enough to bring comprehension back. Extension studies should report the original-path score next to the canonical one, and should measure comprehension in a format whose scored tokens do not change with the vocabulary.
 
 \section*{Limitations}
 
-Every result is from one seed on CPU, with Stage~1 training at about a tenth of the 2.0M-token budget of the released recipe, and the trained arms are Armenian only. The 200-question answer-letter evaluation is small: the distilled model's 26.5\% is not significantly above chance, and the letter format is close to the limit of what a 0.6B model can use (the original model reaches 32.0\%). The distilled arm saw twice the training text of the other arms (distillation plus the output-row stage) and needs a forward pass of the original model at every step; an equal-budget comparison is the first experiment to run at scale. We did not evaluate the released full-budget checkpoints, which are not public. Cosine similarity of raw hidden states is dominated by a few large dimensions in many models, so we rely on the KL and top-1 measures. The two-path bound is a bound, not the marginal likelihood.
+Training runs at about a tenth of the released budget, on CPU, in Armenian only, with one data replicate rather than several seeds; the other three languages are measured only at initialization. Answer-letter accuracy for a 0.6B model is only 7 points above chance even for the original model, which limits how finely comprehension can be compared. A first evaluation on 200 questions without bias correction suggested that distillation recovered half the drop; on all 900 questions with the correction it does not, and we report the larger evaluation. The distilled arm uses twice the training text of the others and a forward pass of the original model at every step. We did not evaluate the released full-budget checkpoints, which are not public. Raw hidden states contain a few very large dimensions \citep{sun-etal-2024-massive}, so we use distributional measures rather than cosine similarity. The two-path score is a bound, not the marginal likelihood.
 
 \section*{Ethics Statement}
 
-All data are public benchmarks and web corpora used under their licenses. The work aims to make language technology cheaper for speakers of under-served languages; it does not involve human subjects. AI assistants were used for writing code and editing text; the authors are responsible for all results and citations.
+All data are public benchmarks and web corpora used under their licenses, and no human subjects were involved. The work aims to make language models cheaper for speakers of under-served languages. AI assistants were used to write code and edit text; the authors are responsible for all results and citations.
 
 \bibliography{custom}
 
@@ -146,14 +137,23 @@ All data are public benchmarks and web corpora used under their licenses. The wo
 \section{Reproducibility}
 \label{app:repro}
 
-Code, per-experiment result files (E01--E16) and the exact run order are in the anonymized repository under \texttt{research/segmentation/}. Every table in this paper is written by \texttt{scripts/make\_tables.py} from those files, and every figure by \texttt{src/make\_figures.py}. Each result file records the model rows it scored; training configurations and per-step losses are stored alongside. One forward pass of the 0.6B model takes 1--4 seconds on a 4-core CPU; each 200-step training run takes 14 to 59 minutes and about 10\,GB of memory.
+Code, one result file per experiment and the run scripts are in the anonymized repository under \texttt{research/segmentation/}. Every table and every Belebele number in the running text is written by \texttt{paper/scripts/make\_tables.py} from those files; figures come from \texttt{src/make\_figures.py}. One forward pass of the 0.6B model takes 1--4 seconds on a 4-core CPU; each 200-step training run takes 14 to 59 minutes and about 10\,GB of memory.
+
+\section{Output rows at initialization}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\columnwidth]{fig1_init_cost.pdf}
+\caption{Bits per byte above the original model before training, best of two segmentations (Table~\ref{tab:init}).}
+\label{fig:init}
+\end{figure}
 
 \section{Distillation curve}
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=\columnwidth]{fig3_distill_kl.pdf}
-\caption{Training KL from the original model during input-row distillation (Armenian, one sequence-group per step). We have not investigated the rise near step 180.}
+\caption{Training KL from the original model during input-row distillation (Armenian, first data slice).}
 \label{fig:distill}
 \end{figure}
 

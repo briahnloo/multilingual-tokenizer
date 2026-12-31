@@ -86,22 +86,31 @@ if cfg:
 print("figures written to", F)
 
 # Figure 4: loss vs comprehension, Armenian. Note: the distilled arm saw 215K distillation tokens plus 205K LM tokens.
-pts = [("Stock", None, "E12_letter_hye_stock.json"),
-       ("Tied, trained", "E15_mass_hye_tied_trained205k_120p.json", "E12_letter_hye_tied_trained205k.json"),
-       ("Untied, trained", "E15_mass_hye_untied_trained205k_120p.json", "E12_letter_hye_untied_trained205k.json"),
-       ("Distilled input,\nthen output rows", "E16_mass_hye_distilled_then_output_120p.json", "E16_letter_hye_distilled_then_output.json")]
+pts = [("Stock", None, "E17_letter900_hye_stock.json"),
+       ("Tied, trained", "E15_mass_hye_tied_trained205k_120p.json", "E17_letter900_hye_tied_trained205k.json"),
+       ("Untied, trained", "E15_mass_hye_untied_trained205k_120p.json", "E17_letter900_hye_untied_trained205k.json"),
+       ("Distilled + output", "E16_mass_hye_distilled_then_output_120p.json", "E17_letter900_hye_distilled.json")]
 if all(load(l) and (m is None or load(m)) for _, m, l in pts):
     fig, ax = plt.subplots(figsize=(5.6 * K, 3.4 * K * (1.25 if PAPER else 1)), dpi=200)
     ax.grid(True, axis="both")
-    for name, m, l in pts:
+    for i, (name, m, l) in enumerate(pts):
         x = 0.0 if m is None else load(m)["bpb"]["two_path_bound"] - load(m)["bpb"]["stock"]
-        y = 100 * load(l)["accuracy"]
-        ax.scatter([x], [y], s=60, color=C[0] if m else TEXT2, edgecolor="white", linewidth=2, zorder=3)
-        ax.annotate(name, (x, y), xytext=(8, -3 if m else 4), textcoords="offset points", fontsize=6.5 if PAPER else 8, color=TEXT)
+        y_raw, y_pc = 100 * load(l)["accuracy"], 100 * load(l)["accuracy_prior_corrected"]
+        col = C[0] if m else TEXT2
+        ax.plot([x, x], [y_raw, y_pc], color=col, lw=1, zorder=2)
+        ax.scatter([x], [y_raw], s=18 if PAPER else 40, facecolor="white", edgecolor=col, linewidth=1.5, zorder=3,
+                   label="raw" if i == 1 else None)
+        ax.scatter([x], [y_pc], s=18 if PAPER else 40, color=col, edgecolor="white", linewidth=1.5, zorder=4,
+                   label="letter-bias corrected" if i == 1 else None)
+        dx, dy, ha, yref = [(7, -3, "left", (y_raw + y_pc) / 2), (0, -11, "center", min(y_raw, y_pc)),
+                            (0, -11, "center", min(y_raw, y_pc)), (0, 6, "center", max(y_raw, y_pc))][i]
+        ax.annotate(name, (x, yref), xytext=(dx, dy), textcoords="offset points",
+                    ha=ha, fontsize=6.5 if PAPER else 8, color=TEXT)
+    ax.legend(frameon=False, fontsize=6 if PAPER else 8, loc="lower left")
     ax.axhline(25, color=TEXT2, lw=1, ls=(0, (3, 3)))
     ax.text(0.295, 24.0, "chance", fontsize=6 if PAPER else 7.5, color=TEXT2, ha="right", va="top")
-    ax.set_xlim(-0.02, 0.3); ax.set_ylim(15, 36)
+    ax.set_xlim(-0.02, 0.3); ax.set_ylim(18, 35)
     ax.set_xlabel("bits per byte above stock (two-path, 120 passages)")
-    ax.set_ylabel("answer-letter Belebele (%)")
+    ax.set_ylabel("answer-letter Belebele, 900 q. (%)")
     PAPER or ax.set_title("Loss and comprehension after new-row training (Armenian)", fontsize=10, color=TEXT, loc="left")
     fig.tight_layout(); fig.savefig(F / "fig4_loss_vs_belebele.png"); fig.savefig(F / "fig4_loss_vs_belebele.pdf"); plt.close(fig)

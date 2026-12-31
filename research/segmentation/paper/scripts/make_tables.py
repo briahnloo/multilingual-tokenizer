@@ -7,6 +7,7 @@ R, T = ROOT / "results", Path(__file__).resolve().parents[1] / "tables"
 T.mkdir(exist_ok=True)
 J = lambda n: json.loads((R / n).read_text())
 LN2 = math.log(2)
+pfmt = lambda p: "$<$0.001" if p < 0.001 else f"{p:.3f}"
 sg = lambda x: "0.000" if abs(x) < 5e-4 else f"{x:+.3f}"
 
 
@@ -52,62 +53,89 @@ Language & Stock & Tied & Hewitt & First & Wrong & Target \\
 """)
 
 # Table 2: trained arms, Armenian, 120 passages + letter Belebele + probe
-stock_letter = J("E12_letter_hye_stock.json")
-arms = [("Tied (repo)", "E15_mass_hye_tied_trained205k_120p.json", "E12_letter_hye_tied_trained205k.json", "E13_probe_hye_tied_trained205k.json"),
-        ("Untied (Hewitt)", "E15_mass_hye_untied_trained205k_120p.json", "E12_letter_hye_untied_trained205k.json", "E13_probe_hye_untied_trained205k.json"),
-        ("Distilled + output", "E16_mass_hye_distilled_then_output_120p.json", "E16_letter_hye_distilled_then_output.json", "E14_probe_hye_distilled.json")]
+stock_letter = J("E17_letter900_hye_stock.json")
+arms = [("Tied (repo)", "E15_mass_hye_tied_trained205k_120p.json", "E17_letter900_hye_tied_trained205k.json", "E13_probe_hye_tied_trained205k.json"),
+        ("Untied (Hewitt)", "E15_mass_hye_untied_trained205k_120p.json", "E17_letter900_hye_untied_trained205k.json", "E13_probe_hye_untied_trained205k.json"),
+        ("Distilled + output", "E16_mass_hye_distilled_then_output_120p.json", "E17_letter900_hye_distilled.json", "E14_probe_hye_distilled.json")]
 corr = lambda d: [e["pred"] == e["gold"] for e in d["examples"]]
-rows = [r"Stock & -- & -- & 0 & 100 & " + f"{100 * stock_letter['accuracy']:.1f} & -- \\\\", r"\midrule"]
+corr_pc = lambda d: [max(range(4), key=lambda j: e["letter_logprobs"][j] - d["letter_prior_logprobs"][j]) + 1 == e["gold"]
+                     for e in d["examples"]]
+rows = [r"Stock & -- & -- & 0 & 100 & " + f"{100 * stock_letter['accuracy']:.1f} & {100 * stock_letter['accuracy_prior_corrected']:.1f} & -- \\\\", r"\midrule"]
 for name, m, l, p in arms:
     pp = J(m)["per_passage"]
     c, t = boot(pp, pp, "nll_canonical", "nll_stock"), boot(pp, pp, "nll_two_path", "nll_stock")
     L, P = J(l), J(p)["passage_shared_boundaries"]["after_new"]
     rows.append(f"{name} & {c[0]:+.3f}\\,\\tiny[{c[1]:.2f}, {c[2]:.2f}] & {t[0]:+.3f}\\,\\tiny[{t[1]:.2f}, {t[2]:.2f}] & "
                 f"{P['kl_stock_to_ext_nats']:.2f} & {100 * P['top1_agreement']:.0f} & {100 * L['accuracy']:.1f} & "
-                f"{mcnemar(corr(stock_letter), corr(L)):.3f} \\\\")
+                f"{100 * L['accuracy_prior_corrected']:.1f} & {pfmt(mcnemar(corr_pc(stock_letter), corr_pc(L)))} \\\\")
 (T / "trained.tex").write_text(r"""\begin{table*}[t]
 \centering
 \small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{lcccccc}
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lccccccc}
 \toprule
- & \multicolumn{2}{c}{\bpb\ above stock (120 passages)} & \multicolumn{2}{c}{Reading (after a new token)} & \multicolumn{2}{c}{Belebele, letter} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-Arm & Canonical & Two-path & KL (nats) & Top-1 agree (\%) & Acc.\ (\%) & $p$ vs stock \\
+ & \multicolumn{2}{c}{\bpb\ above stock (120 passages)} & \multicolumn{2}{c}{Reading, after a new token} & \multicolumn{3}{c}{Belebele by answer letter (900)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Arm & Canonical & Two-path & KL (nats) & Top-1 (\%) & Acc.\ (\%) & Corrected (\%) & $p$ vs stock \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular}
-\caption{Armenian after new-row training. Tied and untied arms train on 205K tokens; the distilled arm first distills input rows on 215K tokens, then trains output rows on the same 205K. Brackets: 95\% passage bootstrap. Reading: KL from stock to the extended model over the original vocabulary at shared token boundaries, 40 held-out passages. Belebele: first 200 Armenian questions, answer letter; exact McNemar test.}
+\caption{Armenian after new-row training. Tied and untied arms train on 205K tokens; the distilled arm first distills input rows on 215K tokens, then trains output rows on the same 205K. Brackets: 95\% passage bootstrap. Reading: KL from stock to the extended model over the original vocabulary at shared token boundaries, 40 held-out passages. Belebele: all 900 Armenian questions, highest of the four letter logits; \emph{Corrected}: after subtracting each letter's mean log-probability over the 900 questions; exact McNemar test on corrected predictions. Chance is 25\%.}
 \label{tab:trained}
 \end{table*}
 """)
 
 # Table 3: probe at initialization and after training, both position types
-probe = [("Mean-of-pieces start", "E13_probe_hye_init.json"), ("Tied, trained", "E13_probe_hye_tied_trained205k.json"),
+probe = [("Initialization", "E13_probe_hye_init.json"), ("Tied, trained", "E13_probe_hye_tied_trained205k.json"),
          ("Untied, trained", "E13_probe_hye_untied_trained205k.json"), ("Distilled", "E14_probe_hye_distilled.json")]
 rows = []
 for name, f in probe:
     d = J(f); n, o = d["passage_shared_boundaries"]["after_new"], d["passage_shared_boundaries"]["after_orig"]
     rows.append(f"{name} & {n['kl_stock_to_ext_nats']:.2f} & {o['kl_stock_to_ext_nats']:.2f} & {100 * n['top1_agreement']:.1f} & "
-                f"{100 * o['top1_agreement']:.1f} & {d['letter_prompt_final_position_cosine_by_layer'][-1]:.2f} \\\\")
+                f"{100 * o['top1_agreement']:.1f} \\\\")
 (T / "probe.tex").write_text(r"""\begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lccccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
 \toprule
- & \multicolumn{2}{c}{KL (nats)} & \multicolumn{2}{c}{Top-1 (\%)} & Prompt \\
+ & \multicolumn{2}{c}{KL (nats)} & \multicolumn{2}{c}{Top-1 (\%)} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Input rows & new & orig. & new & orig. & cos. \\
+Input rows & new & orig. & new & orig. \\
 \midrule
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular}
-\caption{Reading probe, Armenian: 5,163 shared boundaries in 40 passages, split by whether the last input token is new (4,296) or original (867). \emph{Prompt cos.}: last-layer cosine with stock at the final position of 100 answer-letter prompts.}
+\caption{Reading probe, Armenian: 5,163 shared boundaries in 40 passages, split by whether the extended model's last input token is new (4,296) or original (867). Top-1: agreement with the original model. KL is from the original model to the extended model over the original vocabulary.}
 \label{tab:probe}
 \end{table}
 """)
+
+# Numbers used in the running text
+def letter(n):
+    return J(n) if (R / n).exists() else None
+Ls, Lt, Lu, Ld = (letter(f"E17_letter900_hye_{k}.json") for k in ("stock", "tied_trained205k", "untied_trained205k", "distilled"))
+Rt, Rd = letter("E18_letter900_hye_tied_rep2.json"), letter("E18_letter900_hye_distilled_rep2.json")
+acc = lambda d, k="accuracy": "??" if d is None else f"{100 * d[k]:.1f}"
+ptxt = lambda a, b: "{=}??" if a is None or b is None else (lambda p: "{<}0.001" if p < 0.001 else "{=}" + f"{p:.3f}")(mcnemar(corr(a), corr(b)))
+gain = "??" if None in (Lt, Lu, Ld) else f"{100 * (Ld['accuracy'] - max(Lt['accuracy'], Lu['accuracy'])):.1f}"
+num = {"LetterStock": acc(Ls), "LetterTied": acc(Lt), "LetterUntied": acc(Lu), "LetterDistilled": acc(Ld),
+       "LetterStockPC": acc(Ls, "accuracy_prior_corrected"), "LetterTiedPC": acc(Lt, "accuracy_prior_corrected"),
+       "LetterUntiedPC": acc(Lu, "accuracy_prior_corrected"), "LetterDistilledPC": acc(Ld, "accuracy_prior_corrected"),
+       "DistilledGain": gain, "DistVsTiedP": ptxt(Ld, Lt), "DistVsUntiedP": ptxt(Ld, Lu),
+       "DistVsTiedPCP": "{=}??" if None in (Ld, Lt) else "{=}" + f"{mcnemar(corr_pc(Ld), corr_pc(Lt)):.2f}",
+       "DistVsUntiedPCP": "{=}??" if None in (Ld, Lu) else "{=}" + f"{mcnemar(corr_pc(Ld), corr_pc(Lu)):.2f}",
+       "ExtVsStockPCRange": "??" if None in (Ls, Lt, Lu, Ld) else "{:.2f}--{:.2f}".format(
+           min(mcnemar(corr_pc(Ls), corr_pc(x)) for x in (Lt, Lu, Ld)), max(mcnemar(corr_pc(Ls), corr_pc(x)) for x in (Lt, Lu, Ld))),
+       "DShareRange": "??" if None in (Lt, Lu, Ld) else "{:.0f}--{:.0f}".format(
+           100 * min(x["prediction_share_A_to_D"][3] for x in (Lt, Lu, Ld)), 100 * max(x["prediction_share_A_to_D"][3] for x in (Lt, Lu, Ld))),
+       "DShareStock": "??" if Ls is None else f"{100 * Ls['prediction_share_A_to_D'][3]:.0f}",
+       "LetterTiedRepPC": acc(Rt, "accuracy_prior_corrected"), "LetterDistilledRepPC": acc(Rd, "accuracy_prior_corrected"),
+       "RepPCP": "{=}??" if None in (Rd, Rt) else "{=}" + f"{mcnemar(corr_pc(Rd), corr_pc(Rt)):.2f}",
+       "LetterTiedRep": acc(Rt), "LetterDistilledRep": acc(Rd), "RepP": ptxt(Rd, Rt)}
+(T / "numbers.tex").write_text("% Written by scripts/make_tables.py from ../results; do not edit.\n" +
+                               "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in num.items()))
 
 # Length bias (E01): numbers used in the text
 d = J("E01_length_bias_hye.json")

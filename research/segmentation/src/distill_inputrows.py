@@ -34,6 +34,7 @@ ap.add_argument("--batch", type=int, default=4)
 ap.add_argument("--chars", type=int, default=800)
 ap.add_argument("--lr", type=float, default=1e-3)
 ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--skip-docs", type=int, default=0, help="start the FineWeb-2 stream after this many documents (data replicate)")
 ap.add_argument("--out", type=Path, required=True)
 a = ap.parse_args()
 torch.manual_seed(a.seed)
@@ -63,7 +64,7 @@ def chunks(text, n):
 
 
 texts, dropped = [], 0
-for doc in load_dataset("HuggingFaceFW/fineweb-2", a.lang, split="train", streaming=True):
+for doc in load_dataset("HuggingFaceFW/fineweb-2", a.lang, split="train", streaming=True).skip(a.skip_docs):
     if any(h in doc["text"] for h in held):
         dropped += 1
         continue

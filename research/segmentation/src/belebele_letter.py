@@ -53,10 +53,15 @@ for r in rows:
     lp = torch.log_softmax(logits, -1)
     preds.append({"q": r["question_number"], "link": r["link"], "gold": int(r["correct_answer_num"]),
                   "pred": int(torch.stack([logits[i] for i in letter_ids]).argmax()) + 1,
-                  "letter_mass": sum(lp[i].exp().item() for i in letter_ids)})
+                  "letter_mass": sum(lp[i].exp().item() for i in letter_ids),
+                  "letter_logprobs": [round(lp[i].item(), 4) for i in letter_ids]})
 acc = sum(p["pred"] == p["gold"] for p in preds) / len(preds)
 dist = [sum(p["pred"] == k for p in preds) / len(preds) for k in range(1, 5)]
-res = {"lang": a.lang, "arm": a.arm, "rows": a.rows, "questions": len(preds), "accuracy": acc,
+# Letter-prior correction: subtract each letter's mean log-probability over all questions (a content-free
+# prior estimate in the spirit of Zhao et al. 2021 and Zheng et al. 2024) and take the argmax again.
+prior = [sum(p["letter_logprobs"][k] for p in preds) / len(preds) for k in range(4)]
+acc_debiased = sum(max(range(4), key=lambda k: p["letter_logprobs"][k] - prior[k]) + 1 == p["gold"] for p in preds) / len(preds)
+res = {"lang": a.lang, "arm": a.arm, "rows": a.rows, "questions": len(preds), "accuracy": acc, "accuracy_prior_corrected": acc_debiased, "letter_prior_logprobs": prior,
        "prediction_share_A_to_D": dist, "mean_letter_mass": sum(p["letter_mass"] for p in preds) / len(preds),
        "seconds": round(time.time() - t0), "examples": preds}
 a.out.write_text(json.dumps(res, indent=1))

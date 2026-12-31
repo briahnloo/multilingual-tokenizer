@@ -102,7 +102,7 @@ scored and the training configs are in `results/`.
 
 ## Related work this builds on
 
-- Hewitt (2021), [Initializing new word embeddings for pretrained language models](https://nlp.stanford.edu/~johnhew/vocab-expansion.html): average-of-output-rows start (E10).
+- Hewitt (2021), [Initializing new word embeddings for pretrained language models](https://cs.columbia.edu/~johnhew/vocab-expansion.html): average-of-output-rows start (E10).
 - Linder (2025), KTH master's thesis, [arXiv 2508.15807](https://arxiv.org/abs/2508.15807): first-piece head rows (E11) and KL self-distillation of new input rows at aligned positions for code tokens in a 7B model; E14 applies that input step to 4,096 Armenian tokens in a tied 0.6B model.
 - Dobler et al. (2025), AweDist, [arXiv 2505.20133](https://arxiv.org/abs/2505.20133): new input rows distilled from hidden states of the original pieces.
 - Kaplan et al. (ICLR 2025), [From Tokens to Words](https://arxiv.org/abs/2410.05864), and Mehta et al. (2026), [Defragmenting Language Models](https://arxiv.org/abs/2604.16656): models assemble multi-token words in early layers ("detokenization"), which motivates the layer-wise probe (E13).

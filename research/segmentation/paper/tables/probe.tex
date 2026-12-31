@@ -1,19 +1,19 @@
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lccccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
 \toprule
- & \multicolumn{2}{c}{KL (nats)} & \multicolumn{2}{c}{Top-1 (\%)} & Prompt \\
+ & \multicolumn{2}{c}{KL (nats)} & \multicolumn{2}{c}{Top-1 (\%)} \\
 \cmidrule(lr){2-3}\cmidrule(lr){4-5}
-Input rows & new & orig. & new & orig. & cos. \\
+Input rows & new & orig. & new & orig. \\
 \midrule
-Mean-of-pieces start & 1.84 & 0.71 & 26.2 & 70.2 & 0.86 \\
-Tied, trained & 2.10 & 1.23 & 28.6 & 64.0 & 0.88 \\
-Untied, trained & 2.21 & 1.39 & 27.5 & 60.2 & 0.86 \\
-Distilled & 0.71 & 0.39 & 67.2 & 77.4 & 0.91 \\
+Initialization & 1.84 & 0.71 & 26.2 & 70.2 \\
+Tied, trained & 2.10 & 1.23 & 28.6 & 64.0 \\
+Untied, trained & 2.21 & 1.39 & 27.5 & 60.2 \\
+Distilled & 0.71 & 0.39 & 67.2 & 77.4 \\
 \bottomrule
 \end{tabular}
-\caption{Reading probe, Armenian: 5,163 shared boundaries in 40 passages, split by whether the last input token is new (4,296) or original (867). \emph{Prompt cos.}: last-layer cosine with stock at the final position of 100 answer-letter prompts.}
+\caption{Reading probe, Armenian: 5,163 shared boundaries in 40 passages, split by whether the extended model's last input token is new (4,296) or original (867). Top-1: agreement with the original model. KL is from the original model to the extended model over the original vocabulary.}
 \label{tab:probe}
 \end{table}
