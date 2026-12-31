@@ -14,6 +14,6 @@ Tamil & 0.854 & +0.264 & 0.000 & +0.276 & 87 & 86 \\
 Telugu & 0.957 & +0.163 & 0.000 & +0.555 & 72 & 84 \\
 \bottomrule
 \end{tabular}
-\caption{Before any training (40 Belebele passages per language). Gaps use the two-path bound, the better of the two segmentations. \emph{Wrong}: mean next-token probability on new tokens that do not match the upcoming text. \emph{Target}: share of canonical tokens that are new. Hewitt rows reproduce stock exactly.}
+\caption{Before any training (40 Belebele passages per language). Gaps use the two-path bound, the better of the two segmentations. \emph{Wrong}: mean next-token probability on new tokens that do not match the upcoming text. \emph{Target}: share of canonical tokens that are new. Hewitt rows match stock to within $3\times10^{-5}$ \bpb\ on the original segmentation, but cost +1.2 to +2.3 on the canonical one, where they give new tokens almost no probability.}
 \label{tab:init}
 \end{table}

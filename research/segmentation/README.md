@@ -60,7 +60,7 @@ the extended tokenizers are rebuilt from the committed `merges.json` files with
 | `src/length_bias.py` | Length bias in the team's committed Belebele predictions |
 | `src/make_summary.py` | Regenerates `results/SUMMARY.md` from the JSON files |
 | `src/make_figures.py` | Paper-style figures in `figures/` from the result files |
-| `paper/` | LaTeX draft in the ACL format (`main.tex`, `main.pdf`); `paper/make.sh` rebuilds tables, figures and PDF |
+| `paper/` | LaTeX draft in the ACL format (`main.tex`, `main.pdf`); `paper/make.sh` rebuilds tables, figures and PDF; `paper/scripts/verify_numbers.py` recomputes every statistic from the raw records, and `paper/AUDIT.md` records the pre-submission number and citation check |
 | `results/E*.json` | One file per experiment (see the index below) |
 | `results/SUMMARY.md` | Every number in one place, generated |
 | `logs/` | Training logs |

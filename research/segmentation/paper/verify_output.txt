@@ -1,0 +1,71 @@
+== Answer-letter Belebele (900 questions)
+gold answer distribution A-D: [206, 251, 246, 197]
+stock          n=900 raw=31.9 corrected=30.8 (stored 31.9/30.8)  D-share=32.9  p(corrected vs chance)=9.8e-05  p(raw vs chance)=3.7e-06
+tied           n=900 raw=21.8 corrected=26.3 (stored 21.8/26.3)  D-share=61.9  p(corrected vs chance)=0.36  p(raw vs chance)=0.026
+untied         n=900 raw=24.2 corrected=25.6 (stored 24.2/25.6)  D-share=57.7  p(corrected vs chance)=0.7  p(raw vs chance)=0.62
+distilled      n=900 raw=26.2 corrected=26.3 (stored 26.2/26.3)  D-share=51.4  p(corrected vs chance)=0.36  p(raw vs chance)=0.4
+tied_rep       n=900 raw=25.4 corrected=24.8 (stored 25.4/24.8)  D-share=58.9  p(corrected vs chance)=0.91  p(raw vs chance)=0.76
+distilled_rep  n=900 raw=24.4 corrected=25.9 (stored 24.4/25.9)  D-share=49.2  p(corrected vs chance)=0.54  p(raw vs chance)=0.73
+McNemar (raw / corrected):
+  stock vs tied: 1.16e-07 / 0.0311
+  stock vs untied: 0.000103 / 0.0104
+  stock vs distilled: 0.00576 / 0.0359
+  stock vs tied_rep: 0.000822 / 0.00216
+  stock vs distilled_rep: 0.000156 / 0.0178
+  distilled vs tied: 0.00353 / 1
+  distilled vs untied: 0.208 / 0.692
+  distilled_rep vs tied_rep: 0.565 / 0.553
+  tied vs untied: 0.131 / 0.706
+
+== Bits per byte, 120 passages, bootstrap (2,000 resamples, seed 0)
+  tied      nll_canonical  +0.238 [0.221, 0.256]
+  tied      nll_two_path   +0.231 [0.215, 0.246]
+  tied      nll_original   +0.398 [0.391, 0.404]
+  untied    nll_canonical  +0.357 [0.336, 0.379]
+  untied    nll_two_path   +0.096 [0.091, 0.102]
+  untied    nll_original   +0.097 [0.091, 0.103]
+  dist_out  nll_canonical  +0.378 [0.357, 0.400]
+  dist_out  nll_two_path   +0.131 [0.124, 0.137]
+  dist_out  nll_original   +0.132 [0.125, 0.139]
+  paired dist_out - untied nll_canonical: +0.0207 [0.0144, 0.0271]
+  paired tied - untied nll_canonical: -0.1193 [-0.1282, -0.1111]
+  paired dist_out - untied nll_two_path: +0.0346 [0.0326, 0.0368]
+  paired tied - untied nll_two_path: +0.1348 [0.1192, 0.1505]
+  untied canonical vs two-path relative gap: 16.2%
+  tied canonical vs two-path relative gap: 0.5%
+
+== Initialization, 40 passages
+  hye stock=1.261 tied best=+0.483 (canon +0.483, orig +1.907)  hewitt best=-5.72e-07 (canon +2.264)  first best=+0.561  wrong-new=97.0% target-new=82.7%
+  amh stock=1.741 tied best=+0.279 (canon +0.279, orig +0.700)  hewitt best=+2.20e-05 (canon +1.565)  first best=+0.515  wrong-new=80.1% target-new=75.8%
+  tam stock=0.854 tied best=+0.264 (canon +0.264, orig +0.364)  hewitt best=-8.32e-06 (canon +1.225)  first best=+0.276  wrong-new=86.6% target-new=86.1%
+  tel stock=0.957 tied best=+0.163 (canon +0.417, orig +0.163)  hewitt best=-4.41e-07 (canon +1.847)  first best=+0.555  wrong-new=72.1% target-new=84.2%
+  hye tied init p_correct=0.12% top20=2.0% spearman(merge order)=-0.079
+  Hewitt bound log(1+4096/151669) = 0.0266 nats
+
+== Reading probe
+  E13_probe_hye_init.json                  after_new: n=4296 KL=1.838 top1=26.2  after_orig: n=867 KL=0.707 top1=70.2
+  E13_probe_hye_tied_trained205k.json      after_new: n=4296 KL=2.098 top1=28.6  after_orig: n=867 KL=1.231 top1=64.0
+  E13_probe_hye_untied_trained205k.json    after_new: n=4296 KL=2.208 top1=27.5  after_orig: n=867 KL=1.388 top1=60.2
+  E14_probe_hye_distilled.json             after_new: n=4296 KL=0.713 top1=67.2  after_orig: n=867 KL=0.392 top1=77.4
+  E18_probe_hye_tied_rep2.json             after_new: n=4296 KL=1.864 top1=35.8  after_orig: n=867 KL=1.095 top1=66.7
+  E18_probe_hye_distilled_rep2.json        after_new: n=4296 KL=0.583 top1=71.3  after_orig: n=867 KL=0.369 top1=77.5
+
+== Training configs
+  E05_train_untied_config.json                  minutes=54.3 steps=200 batch=4 seq=256 lr=0.001 tokens=204800
+  E07_train_tied_config.json                    minutes=34.4 steps=200 batch=4 seq=256 lr=0.001 tokens=204800
+  E14_train_distilled_config.json               minutes=58.7 steps=200 batch=4 chars=800 lr=0.001 extended_tokens=215103 original_tokens=624791 kl_first10=1.3310319170355798 kl_last10=0.5119707107543945
+  E16_train_distilled_then_output_config.json   minutes=14.1 steps=200 batch=4 seq=256 lr=0.001 tokens=204800
+  E18_train_tied_rep2_config.json               minutes=30.6 steps=200 batch=4 seq=256 lr=0.001 tokens=204800 skip_docs=20000
+  E18_train_distilled_rep2_config.json          minutes=58.7 steps=200 batch=4 chars=800 lr=0.001 extended_tokens=170304 original_tokens=609223 skip_docs=20000 kl_first10=1.3373084932565689 kl_last10=0.5082418940961361
+  E17_letter900_hye_stock.json: 31 minutes for 900 questions
+
+== Cloze predictions of the released study (E01)
+  hye_base_emb_lr1e-3          acc=29.2 fewest-tokens=44.3 adjusted=28.8 p_raw=0.097 p_adj=0.749
+  hye_base_emb_lr1e-3_text     acc=30.7 fewest-tokens=45.0 adjusted=28.6 p_raw=0.773 p_adj=0.645
+  hye_base_emb_lr1e-4          acc=30.2 fewest-tokens=41.3 adjusted=30.4 p_raw=0.451 p_adj=0.235
+  hye_base_emb_lr1e-4_text     acc=29.8 fewest-tokens=41.7 adjusted=30.0 p_raw=0.256 p_adj=0.494
+  hye_stage1_emb_lr1e-3        acc=28.4 fewest-tokens=50.9 adjusted=27.6 p_raw=0.098 p_adj=0.346
+  hye_stage1_emb_lr1e-4        acc=27.2 fewest-tokens=68.9 adjusted=24.9 p_raw=0.028 p_adj=0.021
+  hye_stage1_new_lr1e-3        acc=27.0 fewest-tokens=53.2 adjusted=25.9 p_raw=0.010 p_adj=0.044
+  hye_stage1_new_lr1e-4        acc=26.8 fewest-tokens=67.6 adjusted=25.7 p_raw=0.013 p_adj=0.058
+  stock                        acc=31.1 fewest-tokens=41.9 adjusted=29.2 p_raw=1.000 p_adj=1.000

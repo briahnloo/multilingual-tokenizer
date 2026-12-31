@@ -10,11 +10,11 @@ Arm & Canonical & Two-path & KL (nats) & Top-1 (\%) & Acc.\ (\%) & Corrected (\%
 \midrule
 Stock & -- & -- & 0 & 100 & 31.9 & 30.8 & -- \\
 \midrule
-Tied (repo) & +0.238\,\tiny[0.22, 0.26] & +0.231\,\tiny[0.22, 0.25] & 2.10 & 29 & 21.8 & 26.3 & 0.031 \\
+Tied & +0.238\,\tiny[0.22, 0.26] & +0.231\,\tiny[0.22, 0.25] & 2.10 & 29 & 21.8 & 26.3 & 0.031 \\
 Untied (Hewitt) & +0.357\,\tiny[0.34, 0.38] & +0.096\,\tiny[0.09, 0.10] & 2.21 & 27 & 24.2 & 25.6 & 0.010 \\
 Distilled + output & +0.378\,\tiny[0.36, 0.40] & +0.131\,\tiny[0.12, 0.14] & 0.71 & 67 & 26.2 & 26.3 & 0.036 \\
 \bottomrule
 \end{tabular}
-\caption{Armenian after new-row training. Tied and untied arms train on 205K tokens; the distilled arm first distills input rows on 215K tokens, then trains output rows on the same 205K. Brackets: 95\% passage bootstrap. Reading: KL from stock to the extended model over the original vocabulary at shared token boundaries, 40 held-out passages. Belebele: all 900 Armenian questions, highest of the four letter logits; \emph{Corrected}: after subtracting each letter's mean log-probability over the 900 questions; exact McNemar test on corrected predictions. Chance is 25\%.}
+\caption{Armenian after new-row training. Tied and untied arms train on 205K tokens; the distilled arm first distills input rows on 215K tokens, then trains output rows on the same 205K. Brackets: 95\% passage bootstrap. Reading: KL from stock to the extended model over the original vocabulary at shared token boundaries, 40 held-out passages. Belebele: all 900 Armenian questions, highest of the four letter logits; \emph{Corrected}: after subtracting each letter's mean log-probability over the 900 questions; exact McNemar test on corrected predictions. Chance is 25\%. The output stage of the distilled arm leaves its input rows and original output rows unchanged, so its reading and Belebele columns are those of the distilled input rows.}
 \label{tab:trained}
 \end{table*}

@@ -8,6 +8,7 @@ T.mkdir(exist_ok=True)
 J = lambda n: json.loads((R / n).read_text())
 LN2 = math.log(2)
 pfmt = lambda p: "$<$0.001" if p < 0.001 else f"{p:.3f}"
+pg = lambda p: f"{p:.1g}"  # p-value to one significant figure
 sg = lambda x: "0.000" if abs(x) < 5e-4 else f"{x:+.3f}"
 
 
@@ -47,14 +48,14 @@ Language & Stock & Tied & Hewitt & First & Wrong & Target \\
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular}
-\caption{Before any training (40 Belebele passages per language). Gaps use the two-path bound, the better of the two segmentations. \emph{Wrong}: mean next-token probability on new tokens that do not match the upcoming text. \emph{Target}: share of canonical tokens that are new. Hewitt rows reproduce stock exactly.}
+\caption{Before any training (40 Belebele passages per language). Gaps use the two-path bound, the better of the two segmentations. \emph{Wrong}: mean next-token probability on new tokens that do not match the upcoming text. \emph{Target}: share of canonical tokens that are new. Hewitt rows match stock to within $3\times10^{-5}$ \bpb\ on the original segmentation, but cost +1.2 to +2.3 on the canonical one, where they give new tokens almost no probability.}
 \label{tab:init}
 \end{table}
 """)
 
 # Table 2: trained arms, Armenian, 120 passages + letter Belebele + probe
 stock_letter = J("E17_letter900_hye_stock.json")
-arms = [("Tied (repo)", "E15_mass_hye_tied_trained205k_120p.json", "E17_letter900_hye_tied_trained205k.json", "E13_probe_hye_tied_trained205k.json"),
+arms = [("Tied", "E15_mass_hye_tied_trained205k_120p.json", "E17_letter900_hye_tied_trained205k.json", "E13_probe_hye_tied_trained205k.json"),
         ("Untied (Hewitt)", "E15_mass_hye_untied_trained205k_120p.json", "E17_letter900_hye_untied_trained205k.json", "E13_probe_hye_untied_trained205k.json"),
         ("Distilled + output", "E16_mass_hye_distilled_then_output_120p.json", "E17_letter900_hye_distilled.json", "E14_probe_hye_distilled.json")]
 corr = lambda d: [e["pred"] == e["gold"] for e in d["examples"]]
@@ -81,7 +82,7 @@ Arm & Canonical & Two-path & KL (nats) & Top-1 (\%) & Acc.\ (\%) & Corrected (\%
 """ + "\n".join(rows) + r"""
 \bottomrule
 \end{tabular}
-\caption{Armenian after new-row training. Tied and untied arms train on 205K tokens; the distilled arm first distills input rows on 215K tokens, then trains output rows on the same 205K. Brackets: 95\% passage bootstrap. Reading: KL from stock to the extended model over the original vocabulary at shared token boundaries, 40 held-out passages. Belebele: all 900 Armenian questions, highest of the four letter logits; \emph{Corrected}: after subtracting each letter's mean log-probability over the 900 questions; exact McNemar test on corrected predictions. Chance is 25\%.}
+\caption{Armenian after new-row training. Tied and untied arms train on 205K tokens; the distilled arm first distills input rows on 215K tokens, then trains output rows on the same 205K. Brackets: 95\% passage bootstrap. Reading: KL from stock to the extended model over the original vocabulary at shared token boundaries, 40 held-out passages. Belebele: all 900 Armenian questions, highest of the four letter logits; \emph{Corrected}: after subtracting each letter's mean log-probability over the 900 questions; exact McNemar test on corrected predictions. Chance is 25\%. The output stage of the distilled arm leaves its input rows and original output rows unchanged, so its reading and Belebele columns are those of the distilled input rows.}
 \label{tab:trained}
 \end{table*}
 """)
@@ -129,8 +130,12 @@ num = {"LetterStock": acc(Ls), "LetterTied": acc(Lt), "LetterUntied": acc(Lu), "
        "DistilledGain": gain, "DistVsTiedP": ptxt(Ld, Lt), "DistVsUntiedP": ptxt(Ld, Lu),
        "DistVsTiedPCP": "{=}??" if None in (Ld, Lt) else "{=}" + f"{mcnemar(corr_pc(Ld), corr_pc(Lt)):.2f}",
        "DistVsUntiedPCP": "{=}??" if None in (Ld, Lu) else "{=}" + f"{mcnemar(corr_pc(Ld), corr_pc(Lu)):.2f}",
-       "ExtVsStockPCRange": "??" if None in (Ls, Lt, Lu, Ld) else "{:.2f}--{:.2f}".format(
-           min(mcnemar(corr_pc(Ls), corr_pc(x)) for x in (Lt, Lu, Ld)), max(mcnemar(corr_pc(Ls), corr_pc(x)) for x in (Lt, Lu, Ld))),
+       # ranges over all five extended models (three first-slice arms and two replicates)
+       "ExtVsStockPCRange": "??" if None in (Ls, Lt, Lu, Ld, Rt, Rd) else "{}--{}".format(
+           *(pg(f(mcnemar(corr_pc(Ls), corr_pc(x)) for x in (Lt, Lu, Ld, Rt, Rd))) for f in (min, max))),
+       "ExtPCMin": "??" if None in (Lt, Lu, Ld, Rt, Rd) else f"{100 * min(x['accuracy_prior_corrected'] for x in (Lt, Lu, Ld, Rt, Rd)):.1f}",
+       "ExtPCMax": "??" if None in (Lt, Lu, Ld, Rt, Rd) else f"{100 * max(x['accuracy_prior_corrected'] for x in (Lt, Lu, Ld, Rt, Rd)):.1f}",
+       "GoldMaxShare": "??" if Ls is None else f"{100 * max([e['gold'] for e in Ls['examples']].count(i) for i in (1, 2, 3, 4)) / len(Ls['examples']):.1f}",
        "DShareRange": "??" if None in (Lt, Lu, Ld) else "{:.0f}--{:.0f}".format(
            100 * min(x["prediction_share_A_to_D"][3] for x in (Lt, Lu, Ld)), 100 * max(x["prediction_share_A_to_D"][3] for x in (Lt, Lu, Ld))),
        "DShareStock": "??" if Ls is None else f"{100 * Ls['prediction_share_A_to_D'][3]:.0f}",
