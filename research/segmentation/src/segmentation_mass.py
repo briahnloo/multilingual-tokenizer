@@ -72,6 +72,7 @@ is_new = torch.zeros(V, dtype=torch.bool); is_new[first_new:] = True
 acc = defaultdict(float)
 absorbed = torch.zeros(len(new_ids))
 n_pos, t0 = 0, time.time()
+per_passage = []  # natural-log NLL per passage, for bootstrap intervals in make_summary.py
 for p in passages:
     p = p[:600]; pb = p.encode()
     ie = ext_tok(p, add_special_tokens=False)["input_ids"]
@@ -86,6 +87,8 @@ for p in passages:
     acc["nll_two_path"] -= max(lc, lo) + math.log1p(math.exp(-abs(lc - lo)))
     acc["nll_stock"] -= ls
     acc["original_path_wins"] += lo > lc
+    per_passage.append({"bytes": len(pb), "nll_canonical": -lc, "nll_original": -lo,
+                        "nll_two_path": -(max(lc, lo) + math.log1p(math.exp(-abs(lc - lo)))), "nll_stock": -ls})
     off = 0
     for j, t in enumerate(ie):
         pr = lp[j].exp()
@@ -132,8 +135,8 @@ res = {
                    "share": round(share[k].item(), 4)} for k in top.tolist()],
     },
 }
-res["canonical_tokens_that_are_new"] = None  # filled below
 cnt = sum(1 for p in passages for t in ext_tok(p[:600], add_special_tokens=False)["input_ids"] if t >= first_new)
 res["canonical_tokens_that_are_new"] = cnt / n_pos
+res["per_passage"] = per_passage
 a.out.write_text(json.dumps(res, indent=1, ensure_ascii=False))
-print(json.dumps({k: v for k, v in res.items() if k != "invalid_new_mass"}, indent=1))
+print(json.dumps({k: v for k, v in res.items() if k not in ("invalid_new_mass", "per_passage")}, indent=1))
