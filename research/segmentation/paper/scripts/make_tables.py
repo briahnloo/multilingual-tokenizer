@@ -88,9 +88,12 @@ Arm & Canonical & Two-path & KL (nats) & Top-1 (\%) & Acc.\ (\%) & Corrected (\%
 
 # Table 3: probe at initialization and after training, both position types
 probe = [("Initialization", "E13_probe_hye_init.json"), ("Tied, trained", "E13_probe_hye_tied_trained205k.json"),
-         ("Untied, trained", "E13_probe_hye_untied_trained205k.json"), ("Distilled", "E14_probe_hye_distilled.json")]
+         ("Untied, trained", "E13_probe_hye_untied_trained205k.json"), ("Distilled", "E14_probe_hye_distilled.json"),
+         ("Tied, replicate", "E18_probe_hye_tied_rep2.json"), ("Distilled, replicate", "E18_probe_hye_distilled_rep2.json")]
 rows = []
 for name, f in probe:
+    if name == "Tied, replicate":
+        rows.append(r"\midrule")
     d = J(f); n, o = d["passage_shared_boundaries"]["after_new"], d["passage_shared_boundaries"]["after_orig"]
     rows.append(f"{name} & {n['kl_stock_to_ext_nats']:.2f} & {o['kl_stock_to_ext_nats']:.2f} & {100 * n['top1_agreement']:.1f} & "
                 f"{100 * o['top1_agreement']:.1f} \\\\")
@@ -133,6 +136,10 @@ num = {"LetterStock": acc(Ls), "LetterTied": acc(Lt), "LetterUntied": acc(Lu), "
        "DShareStock": "??" if Ls is None else f"{100 * Ls['prediction_share_A_to_D'][3]:.0f}",
        "LetterTiedRepPC": acc(Rt, "accuracy_prior_corrected"), "LetterDistilledRepPC": acc(Rd, "accuracy_prior_corrected"),
        "RepPCP": "{=}??" if None in (Rd, Rt) else "{=}" + f"{mcnemar(corr_pc(Rd), corr_pc(Rt)):.2f}",
+       **{f"ProbeRep{k}{m}": ("??" if not (R / f"E18_probe_hye_{f}_rep2.json").exists() else
+            (lambda P: f"{P['kl_stock_to_ext_nats']:.2f}" if m == "KL" else f"{100 * P['top1_agreement']:.0f}")(
+                J(f"E18_probe_hye_{f}_rep2.json")["passage_shared_boundaries"]["after_new"]))
+          for k, f in (("Dist", "distilled"), ("Tied", "tied")) for m in ("KL", "Top")},
        "LetterTiedRep": acc(Rt), "LetterDistilledRep": acc(Rd), "RepP": ptxt(Rd, Rt)}
 (T / "numbers.tex").write_text("% Written by scripts/make_tables.py from ../results; do not edit.\n" +
                                "".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in num.items()))

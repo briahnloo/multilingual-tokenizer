@@ -31,17 +31,16 @@ the extended tokenizers are rebuilt from the committed `merges.json` files with
   Copying each new token's first-piece output row (Linder 2025) is worse than tied (+0.28 to +0.56).
 - **Scoring rule can reverse a comparison.** After the same 205K-token Stage 1, tied beats untied on the
   canonical path (1.470 vs 1.577 bpb) but loses on the two-path bound (1.467 vs 1.352).
-- **Belebele comprehension loss is on the input side.** Scored by answer letter (identical tokens under
-  both vocabularies), stock gets 32.0% of 200 Armenian questions (above chance, p = 0.015); both
-  trained extended models get 19%, untied included (McNemar p ≤ 0.003).
-- **Most of the Belebele drop is an input-row problem, and input rows can fix it.** After a new token,
+- **The Belebele drop is an input-side problem that new-row training does not fix.** After a new token,
   extended models' top prediction over original tokens matches stock's only 26–29% of the time, and
-  ordinary Stage 1 training moves them further from stock (E13). Training only new input rows to match
-  stock's next-token distribution (Linder 2025's KL step) raises agreement to 67% and answer-letter
-  Belebele from 19% to 26.5% (McNemar p = 0.02 vs tied; stock 32%) (E14).
-- **Distilled input rows cost little loss once output rows are trained** (E16): +0.021 bpb canonical and
-  +0.035 two-path against joint untied training, with Belebele unchanged at 26.5%. That arm saw twice
-  the training text (215K distillation + 205K language-model tokens), so an equal-budget split is next.
+  ordinary Stage 1 training moves them further from stock (E13). On all 900 Armenian questions scored by
+  answer letter and corrected for letter prior (E17), stock keeps 30.8% while tied, untied and distilled
+  models are at chance (26.3%, 25.6%, 26.3%; McNemar p = 0.01–0.04 vs stock).
+- **Distillation restores local predictions, not comprehension.** Training only new input rows to match
+  stock's next-token distribution (Linder 2025's KL step) raises agreement to 67% (E14), but its
+  bias-corrected Belebele score equals the other arms'. (A 200-question, uncorrected version suggested a
+  gain; it was mostly a weaker preference for answer D.) With output rows trained afterwards (E16) it
+  costs +0.021 bpb canonical and +0.035 two-path against joint untied training.
 - **The scoring-rule reversal holds on 120 passages** (E15, 95% bootstrap intervals do not overlap).
 - **Extended models choose cloze answers by length more** (team's 900-question files): 51–69% pick the
   fewest-token option against 41–45% for original-vocabulary models; adjusting for length does not
@@ -85,6 +84,8 @@ the extended tokenizers are rebuilt from the committed `merges.json` files with
 | E14 | Distilled input rows | 200 steps x 4 chunks of ~800 characters, lr 1e-3, KL to stock; Hewitt output rows frozen | `E14_train_distilled_config.json`, `E14_letter_hye_distilled.json`, `E14_probe_hye_distilled.json` |
 | E15 | 120-passage reruns with bootstrap intervals | Distilled, tied init, tied trained, untied trained | `E15_mass_hye_*_120p.json` |
 | E16 | Distilled input rows, then output rows | E14 rows frozen; new output rows trained 200 steps x 4 x 256 (205K tokens) by LM loss | `E16_*` |
+| E17 | Answer-letter Belebele, all 900 questions, letter-prior correction | Stock, tied, untied, distilled | `E17_letter900_hye_*.json` |
+| E18 | Data replicate (stream from document 20,000) | Tied training and distillation, letter Belebele and probe | `E18_*` |
 | R2 | First pilot (Dec 30) | Superseded by E07 and E08; kept for provenance | `round2_pilot/` |
 
 ## Reproduce
