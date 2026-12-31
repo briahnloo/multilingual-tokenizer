@@ -74,14 +74,6 @@ texts = texts[: a.steps * a.batch]
 print("chunks", len(texts), "documents dropped for Belebele overlap", dropped, flush=True)
 
 
-def batch(ids_list):
-    T = max(len(x) for x in ids_list) + 1
-    x = torch.full((len(ids_list), T), EOT); m = torch.zeros_like(x)
-    for r, ids in enumerate(ids_list):
-        x[r, : len(ids) + 1] = torch.tensor([EOT] + ids); m[r, : len(ids) + 1] = 1
-    return x, m
-
-
 for p in model.parameters():
     p.requires_grad_(False)
 W = model.get_input_embeddings().weight
@@ -95,22 +87,23 @@ model.train()
 t0, losses, n_ext, n_orig, n_pairs = time.time(), [], 0, 0, 0
 for s in range(a.steps):
     group = texts[s * a.batch:(s + 1) * a.batch]
-    ie = [ext_tok(t, add_special_tokens=False)["input_ids"] for t in group]
-    io = [base_tok(t, add_special_tokens=False)["input_ids"] for t in group]
-    pairs = [[(i, j) for i, j in shared_boundaries(e, tb_e, o, tb_s) if i > 0] for e, o in zip(ie, io)]
-    xe, me = batch(ie); xo, mo = batch(io)
-    re = torch.tensor([r for r, P in enumerate(pairs) for _ in P])
-    pe = torch.tensor([i for P in pairs for i, _ in P]); po = torch.tensor([j for P in pairs for _, j in P])
-    with torch.no_grad():
-        t_logp = torch.log_softmax(stock.lm_head(stock.model(xo, attention_mask=mo).last_hidden_state[re, po])
+    loss = 0.0
+    for t in group:  # one sequence at a time (gradient accumulation) to fit two models in 16 GB
+        e = ext_tok(t, add_special_tokens=False)["input_ids"]; o = base_tok(t, add_special_tokens=False)["input_ids"]
+        P = [(i, j) for i, j in shared_boundaries(e, tb_e, o, tb_s) if i > 0]
+        pe = torch.tensor([i for i, _ in P]); po = torch.tensor([j for _, j in P])
+        with torch.no_grad():
+            t_logp = torch.log_softmax(stock.lm_head(stock.model(torch.tensor([[EOT] + o])).last_hidden_state[0, po])
+                                       [:, :first_new], -1)
+        s_logp = torch.log_softmax(model.lm_head(model.model(torch.tensor([[EOT] + e])).last_hidden_state[0, pe])
                                    [:, :first_new], -1)
-    s_logp = torch.log_softmax(model.lm_head(model.model(xe, attention_mask=me).last_hidden_state[re, pe])
-                               [:, :first_new], -1)
-    loss = (t_logp.exp() * (t_logp - s_logp)).sum(-1).mean()
-    loss.backward(); opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
-    losses.append(loss.item()); n_ext += sum(map(len, ie)); n_orig += sum(map(len, io)); n_pairs += len(pe)
+        l = (t_logp.exp() * (t_logp - s_logp)).sum(-1).mean() / len(group)
+        l.backward(); loss += l.item()
+        n_ext += len(e); n_orig += len(o); n_pairs += len(pe)
+    opt.step(); sched.step(); opt.zero_grad(set_to_none=True)
+    losses.append(loss)
     if s % 10 == 0:
-        print(s, round(loss.item(), 4), round(time.time() - t0), flush=True)
+        print(s, round(loss, 4), round(time.time() - t0), flush=True)
 
 torch.save({"input": W.detach()[first_new:].clone(), "output": model.lm_head.weight.detach()[first_new:].clone()},
            a.out)

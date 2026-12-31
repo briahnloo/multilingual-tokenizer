@@ -53,3 +53,4 @@ Positions are token boundaries shared by both segmentations (with continued BPE,
 | --- | --- | --- | --- | --- | --- | --- |
 | `E13_probe_hye_init.json` | 4296 / 867 | 1.838 | 0.707 | 26.2% | 0.65 / 0.59 / 0.67 / 0.64 / 0.74 | 1.00 / 0.96 / 0.95 / 0.94 / 0.86 |
 | `E13_probe_hye_tied_trained205k.json` | 4296 / 867 | 2.098 | 1.231 | 28.6% | 0.58 / 0.58 / 0.67 / 0.63 / 0.71 | 1.00 / 0.96 / 0.96 / 0.95 / 0.88 |
+| `E13_probe_hye_untied_trained205k.json` | 4296 / 867 | 2.208 | 1.388 | 27.5% | 0.60 / 0.56 / 0.66 / 0.62 / 0.72 | 1.00 / 0.95 / 0.95 / 0.94 / 0.86 |
