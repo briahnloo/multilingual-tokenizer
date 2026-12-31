@@ -1,0 +1,973 @@
+{
+ "lang": "hye_Armn",
+ "output_rows": "hewitt",
+ "rows": "rows_hye_distilled_200.pt",
+ "passages": 120,
+ "bytes": 110267,
+ "positions": 16108,
+ "seconds": 472,
+ "bpb": {
+  "canonical": 3.4763298526054833,
+  "original_path": 1.2516152835495846,
+  "two_path_bound": 1.2516152835495846,
+  "stock": 1.2516151378118852
+ },
+ "original_path_more_likely_share": 1.0,
+ "mass_per_position": {
+  "p_correct": 0.01759199267765768,
+  "new_valid_other": 1.8770643104715426e-08,
+  "orig_valid_other": 0.3818912800585304,
+  "new_invalid": 5.3184130746011434e-05,
+  "orig_invalid": 0.6004931241609249
+ },
+ "canonical_tokens_that_are_new": 0.818226967966228,
+ "invalid_new_mass": {
+  "top20_tokens_share": 0.004885443951934576,
+  "spearman_vs_merge_order": 0.4415309727191925,
+  "spearman_vs_byte_length": 0.2523959279060364,
+  "top20": [
+   {
+    "token": "․․",
+    "merge_rank": 1292,
+    "share": 0.0002
+   },
+   {
+    "token": "ինանս",
+    "merge_rank": 1307,
+    "share": 0.0002
+   },
+   {
+    "token": " նորից",
+    "merge_rank": 2480,
+    "share": 0.0002
+   },
+   {
+    "token": "եփոխ",
+    "merge_rank": 3023,
+    "share": 0.0002
+   },
+   {
+    "token": "էս",
+    "merge_rank": 1304,
+    "share": 0.0002
+   },
+   {
+    "token": "ապահության",
+    "merge_rank": 2482,
+    "share": 0.0002
+   },
+   {
+    "token": " իսկապես",
+    "merge_rank": 3293,
+    "share": 0.0002
+   },
+   {
+    "token": " բյուջ",
+    "merge_rank": 2483,
+    "share": 0.0002
+   },
+   {
+    "token": " պահպանման",
+    "merge_rank": 3295,
+    "share": 0.0002
+   },
+   {
+    "token": " հիվանդանոց",
+    "merge_rank": 3296,
+    "share": 0.0002
+   },
+   {
+    "token": "ևանի",
+    "merge_rank": 3297,
+    "share": 0.0002
+   },
+   {
+    "token": " տարվա",
+    "merge_rank": 1294,
+    "share": 0.0002
+   },
+   {
+    "token": "եսուրս",
+    "merge_rank": 2486,
+    "share": 0.0002
+   },
+   {
+    "token": "ատարակ",
+    "merge_rank": 2479,
+    "share": 0.0002
+   },
+   {
+    "token": "Ինչ",
+    "merge_rank": 1290,
+    "share": 0.0002
+   },
+   {
+    "token": "արարական",
+    "merge_rank": 2490,
+    "share": 0.0002
+   },
+   {
+    "token": "յանց",
+    "merge_rank": 2491,
+    "share": 0.0002
+   },
+   {
+    "token": " գործընթացը",
+    "merge_rank": 3298,
+    "share": 0.0002
+   },
+   {
+    "token": "ունը",
+    "merge_rank": 2492,
+    "share": 0.0002
+   },
+   {
+    "token": " հակամարտության",
+    "merge_rank": 3300,
+    "share": 0.0002
+   }
+  ]
+ },
+ "per_passage": [
+  {
+   "bytes": 766,
+   "nll_canonical": 1880.1197509765625,
+   "nll_original": 730.6607666015625,
+   "nll_two_path": 730.6607666015625,
+   "nll_stock": 730.6612548828125
+  },
+  {
+   "bytes": 1033,
+   "nll_canonical": 2321.421630859375,
+   "nll_original": 985.3301391601562,
+   "nll_two_path": 985.3301391601562,
+   "nll_stock": 985.3296508789062
+  },
+  {
+   "bytes": 1108,
+   "nll_canonical": 2948.657470703125,
+   "nll_original": 1177.8983154296875,
+   "nll_two_path": 1177.8983154296875,
+   "nll_stock": 1177.89794921875
+  },
+  {
+   "bytes": 1081,
+   "nll_canonical": 2963.15234375,
+   "nll_original": 1143.8311767578125,
+   "nll_two_path": 1143.8311767578125,
+   "nll_stock": 1143.8284912109375
+  },
+  {
+   "bytes": 1103,
+   "nll_canonical": 3012.19140625,
+   "nll_original": 1200.347412109375,
+   "nll_two_path": 1200.347412109375,
+   "nll_stock": 1200.3453369140625
+  },
+  {
+   "bytes": 1122,
+   "nll_canonical": 2397.547119140625,
+   "nll_original": 823.9847412109375,
+   "nll_two_path": 823.9847412109375,
+   "nll_stock": 823.984375
+  },
+  {
+   "bytes": 779,
+   "nll_canonical": 2008.3851318359375,
+   "nll_original": 691.9105224609375,
+   "nll_two_path": 691.9105224609375,
+   "nll_stock": 691.910888671875
+  },
+  {
+   "bytes": 924,
+   "nll_canonical": 2217.953369140625,
+   "nll_original": 857.423583984375,
+   "nll_two_path": 857.423583984375,
+   "nll_stock": 857.422119140625
+  },
+  {
+   "bytes": 543,
+   "nll_canonical": 1222.1949462890625,
+   "nll_original": 458.2132568359375,
+   "nll_two_path": 458.2132568359375,
+   "nll_stock": 458.2220458984375
+  },
+  {
+   "bytes": 879,
+   "nll_canonical": 1827.7947998046875,
+   "nll_original": 737.8505859375,
+   "nll_two_path": 737.8505859375,
+   "nll_stock": 737.8485717773438
+  },
+  {
+   "bytes": 1015,
+   "nll_canonical": 2211.322509765625,
+   "nll_original": 859.2724609375,
+   "nll_two_path": 859.2724609375,
+   "nll_stock": 859.2731323242188
+  },
+  {
+   "bytes": 811,
+   "nll_canonical": 2132.596923828125,
+   "nll_original": 687.7086791992188,
+   "nll_two_path": 687.7086791992188,
+   "nll_stock": 687.709716796875
+  },
+  {
+   "bytes": 587,
+   "nll_canonical": 1220.330810546875,
+   "nll_original": 400.701171875,
+   "nll_two_path": 400.701171875,
+   "nll_stock": 400.69976806640625
+  },
+  {
+   "bytes": 1117,
+   "nll_canonical": 2507.341796875,
+   "nll_original": 900.4376220703125,
+   "nll_two_path": 900.4376220703125,
+   "nll_stock": 900.43408203125
+  },
+  {
+   "bytes": 1107,
+   "nll_canonical": 2401.2177734375,
+   "nll_original": 917.6495361328125,
+   "nll_two_path": 917.6495361328125,
+   "nll_stock": 917.6519775390625
+  },
+  {
+   "bytes": 1047,
+   "nll_canonical": 2641.117431640625,
+   "nll_original": 1034.0550537109375,
+   "nll_two_path": 1034.0550537109375,
+   "nll_stock": 1034.0546875
+  },
+  {
+   "bytes": 681,
+   "nll_canonical": 1727.0999755859375,
+   "nll_original": 734.2825317382812,
+   "nll_two_path": 734.2825317382812,
+   "nll_stock": 734.2794189453125
+  },
+  {
+   "bytes": 813,
+   "nll_canonical": 1957.5465087890625,
+   "nll_original": 739.95654296875,
+   "nll_two_path": 739.95654296875,
+   "nll_stock": 739.95361328125
+  },
+  {
+   "bytes": 771,
+   "nll_canonical": 1544.369140625,
+   "nll_original": 611.1546020507812,
+   "nll_two_path": 611.1546020507812,
+   "nll_stock": 611.1553344726562
+  },
+  {
+   "bytes": 772,
+   "nll_canonical": 1753.54736328125,
+   "nll_original": 683.72119140625,
+   "nll_two_path": 683.72119140625,
+   "nll_stock": 683.7216796875
+  },
+  {
+   "bytes": 1109,
+   "nll_canonical": 3139.377197265625,
+   "nll_original": 970.679443359375,
+   "nll_two_path": 970.679443359375,
+   "nll_stock": 970.6793212890625
+  },
+  {
+   "bytes": 1096,
+   "nll_canonical": 2692.010986328125,
+   "nll_original": 911.5751342773438,
+   "nll_two_path": 911.5751342773438,
+   "nll_stock": 911.5755004882812
+  },
+  {
+   "bytes": 1118,
+   "nll_canonical": 2630.82421875,
+   "nll_original": 843.6099243164062,
+   "nll_two_path": 843.6099243164062,
+   "nll_stock": 843.6259765625
+  },
+  {
+   "bytes": 1114,
+   "nll_canonical": 2548.656005859375,
+   "nll_original": 816.5045166015625,
+   "nll_two_path": 816.5045166015625,
+   "nll_stock": 816.505126953125
+  },
+  {
+   "bytes": 1113,
+   "nll_canonical": 2399.005859375,
+   "nll_original": 922.2037963867188,
+   "nll_two_path": 922.2037963867188,
+   "nll_stock": 922.20458984375
+  },
+  {
+   "bytes": 767,
+   "nll_canonical": 1772.7967529296875,
+   "nll_original": 617.00048828125,
+   "nll_two_path": 617.00048828125,
+   "nll_stock": 616.9986572265625
+  },
+  {
+   "bytes": 993,
+   "nll_canonical": 2352.220703125,
+   "nll_original": 879.9002075195312,
+   "nll_two_path": 879.9002075195312,
+   "nll_stock": 879.8982543945312
+  },
+  {
+   "bytes": 829,
+   "nll_canonical": 1948.2237548828125,
+   "nll_original": 801.2164306640625,
+   "nll_two_path": 801.2164306640625,
+   "nll_stock": 801.2164916992188
+  },
+  {
+   "bytes": 1082,
+   "nll_canonical": 2448.68359375,
+   "nll_original": 901.1905517578125,
+   "nll_two_path": 901.1905517578125,
+   "nll_stock": 901.1912841796875
+  },
+  {
+   "bytes": 1116,
+   "nll_canonical": 2150.73828125,
+   "nll_original": 801.6150512695312,
+   "nll_two_path": 801.6150512695312,
+   "nll_stock": 801.61865234375
+  },
+  {
+   "bytes": 1120,
+   "nll_canonical": 2150.466064453125,
+   "nll_original": 862.6973876953125,
+   "nll_two_path": 862.6973876953125,
+   "nll_stock": 862.6973876953125
+  },
+  {
+   "bytes": 1072,
+   "nll_canonical": 2787.8994140625,
+   "nll_original": 1065.6724853515625,
+   "nll_two_path": 1065.6724853515625,
+   "nll_stock": 1065.6689453125
+  },
+  {
+   "bytes": 1126,
+   "nll_canonical": 2191.48974609375,
+   "nll_original": 880.0035400390625,
+   "nll_two_path": 880.0035400390625,
+   "nll_stock": 880.0025634765625
+  },
+  {
+   "bytes": 873,
+   "nll_canonical": 2070.609375,
+   "nll_original": 783.0316772460938,
+   "nll_two_path": 783.0316772460938,
+   "nll_stock": 783.031982421875
+  },
+  {
+   "bytes": 1072,
+   "nll_canonical": 2338.2294921875,
+   "nll_original": 947.5234375,
+   "nll_two_path": 947.5234375,
+   "nll_stock": 947.526611328125
+  },
+  {
+   "bytes": 480,
+   "nll_canonical": 1028.5740966796875,
+   "nll_original": 423.70068359375,
+   "nll_two_path": 423.70068359375,
+   "nll_stock": 423.7010498046875
+  },
+  {
+   "bytes": 679,
+   "nll_canonical": 1646.5802001953125,
+   "nll_original": 606.913330078125,
+   "nll_two_path": 606.913330078125,
+   "nll_stock": 606.91455078125
+  },
+  {
+   "bytes": 499,
+   "nll_canonical": 1199.3531494140625,
+   "nll_original": 504.7919616699219,
+   "nll_two_path": 504.7919616699219,
+   "nll_stock": 504.7931823730469
+  },
+  {
+   "bytes": 1114,
+   "nll_canonical": 2179.105712890625,
+   "nll_original": 915.1552734375,
+   "nll_two_path": 915.1552734375,
+   "nll_stock": 915.1549682617188
+  },
+  {
+   "bytes": 807,
+   "nll_canonical": 1889.2615966796875,
+   "nll_original": 722.1870727539062,
+   "nll_two_path": 722.1870727539062,
+   "nll_stock": 722.1878662109375
+  },
+  {
+   "bytes": 1116,
+   "nll_canonical": 2681.1357421875,
+   "nll_original": 879.2349853515625,
+   "nll_two_path": 879.2349853515625,
+   "nll_stock": 879.2337646484375
+  },
+  {
+   "bytes": 566,
+   "nll_canonical": 1605.56103515625,
+   "nll_original": 582.0537109375,
+   "nll_two_path": 582.0537109375,
+   "nll_stock": 582.0542602539062
+  },
+  {
+   "bytes": 687,
+   "nll_canonical": 1673.8592529296875,
+   "nll_original": 488.7969055175781,
+   "nll_two_path": 488.7969055175781,
+   "nll_stock": 488.7978210449219
+  },
+  {
+   "bytes": 884,
+   "nll_canonical": 2124.26318359375,
+   "nll_original": 781.1648559570312,
+   "nll_two_path": 781.1648559570312,
+   "nll_stock": 781.1643676757812
+  },
+  {
+   "bytes": 732,
+   "nll_canonical": 2043.6424560546875,
+   "nll_original": 689.4771728515625,
+   "nll_two_path": 689.4771728515625,
+   "nll_stock": 689.477294921875
+  },
+  {
+   "bytes": 694,
+   "nll_canonical": 1398.9532470703125,
+   "nll_original": 493.45489501953125,
+   "nll_two_path": 493.45489501953125,
+   "nll_stock": 493.45550537109375
+  },
+  {
+   "bytes": 731,
+   "nll_canonical": 1997.1624755859375,
+   "nll_original": 747.395263671875,
+   "nll_two_path": 747.395263671875,
+   "nll_stock": 747.3961181640625
+  },
+  {
+   "bytes": 551,
+   "nll_canonical": 1267.4976806640625,
+   "nll_original": 473.04998779296875,
+   "nll_two_path": 473.04998779296875,
+   "nll_stock": 473.05059814453125
+  },
+  {
+   "bytes": 1101,
+   "nll_canonical": 2817.31689453125,
+   "nll_original": 1078.1578369140625,
+   "nll_two_path": 1078.1578369140625,
+   "nll_stock": 1078.15771484375
+  },
+  {
+   "bytes": 1111,
+   "nll_canonical": 2527.402587890625,
+   "nll_original": 1010.8397216796875,
+   "nll_two_path": 1010.8397216796875,
+   "nll_stock": 1010.8397216796875
+  },
+  {
+   "bytes": 744,
+   "nll_canonical": 1710.7298583984375,
+   "nll_original": 654.982177734375,
+   "nll_two_path": 654.982177734375,
+   "nll_stock": 654.9825439453125
+  },
+  {
+   "bytes": 1125,
+   "nll_canonical": 2350.353271484375,
+   "nll_original": 852.4486083984375,
+   "nll_two_path": 852.4486083984375,
+   "nll_stock": 852.449951171875
+  },
+  {
+   "bytes": 1033,
+   "nll_canonical": 2847.81787109375,
+   "nll_original": 893.5007934570312,
+   "nll_two_path": 893.5007934570312,
+   "nll_stock": 893.4995727539062
+  },
+  {
+   "bytes": 968,
+   "nll_canonical": 2356.080078125,
+   "nll_original": 808.2135009765625,
+   "nll_two_path": 808.2135009765625,
+   "nll_stock": 808.210693359375
+  },
+  {
+   "bytes": 689,
+   "nll_canonical": 1442.17919921875,
+   "nll_original": 518.8833618164062,
+   "nll_two_path": 518.8833618164062,
+   "nll_stock": 518.8822631835938
+  },
+  {
+   "bytes": 1103,
+   "nll_canonical": 2735.339111328125,
+   "nll_original": 1064.618896484375,
+   "nll_two_path": 1064.618896484375,
+   "nll_stock": 1064.6185302734375
+  },
+  {
+   "bytes": 1109,
+   "nll_canonical": 2395.43505859375,
+   "nll_original": 826.627197265625,
+   "nll_two_path": 826.627197265625,
+   "nll_stock": 826.626220703125
+  },
+  {
+   "bytes": 690,
+   "nll_canonical": 1877.844482421875,
+   "nll_original": 557.4712524414062,
+   "nll_two_path": 557.4712524414062,
+   "nll_stock": 557.4701538085938
+  },
+  {
+   "bytes": 1116,
+   "nll_canonical": 2352.232421875,
+   "nll_original": 929.062744140625,
+   "nll_two_path": 929.062744140625,
+   "nll_stock": 929.0625
+  },
+  {
+   "bytes": 874,
+   "nll_canonical": 1883.0999755859375,
+   "nll_original": 779.4176635742188,
+   "nll_two_path": 779.4176635742188,
+   "nll_stock": 779.4172973632812
+  },
+  {
+   "bytes": 1114,
+   "nll_canonical": 2584.13037109375,
+   "nll_original": 882.0610961914062,
+   "nll_two_path": 882.0610961914062,
+   "nll_stock": 882.0612182617188
+  },
+  {
+   "bytes": 1110,
+   "nll_canonical": 2091.574951171875,
+   "nll_original": 860.2943115234375,
+   "nll_two_path": 860.2943115234375,
+   "nll_stock": 860.2940063476562
+  },
+  {
+   "bytes": 1113,
+   "nll_canonical": 2403.808837890625,
+   "nll_original": 920.933837890625,
+   "nll_two_path": 920.933837890625,
+   "nll_stock": 920.9370727539062
+  },
+  {
+   "bytes": 1089,
+   "nll_canonical": 2729.817138671875,
+   "nll_original": 1081.673095703125,
+   "nll_two_path": 1081.673095703125,
+   "nll_stock": 1081.669677734375
+  },
+  {
+   "bytes": 1105,
+   "nll_canonical": 2595.353759765625,
+   "nll_original": 1015.9210205078125,
+   "nll_two_path": 1015.9210205078125,
+   "nll_stock": 1015.924560546875
+  },
+  {
+   "bytes": 1097,
+   "nll_canonical": 2470.4296875,
+   "nll_original": 800.439453125,
+   "nll_two_path": 800.439453125,
+   "nll_stock": 800.4371948242188
+  },
+  {
+   "bytes": 1072,
+   "nll_canonical": 2651.706787109375,
+   "nll_original": 781.9031982421875,
+   "nll_two_path": 781.9031982421875,
+   "nll_stock": 781.9025268554688
+  },
+  {
+   "bytes": 531,
+   "nll_canonical": 1442.768798828125,
+   "nll_original": 496.2712707519531,
+   "nll_two_path": 496.2712707519531,
+   "nll_stock": 496.2710876464844
+  },
+  {
+   "bytes": 1094,
+   "nll_canonical": 2719.531005859375,
+   "nll_original": 936.494873046875,
+   "nll_two_path": 936.494873046875,
+   "nll_stock": 936.4923095703125
+  },
+  {
+   "bytes": 1121,
+   "nll_canonical": 2562.099853515625,
+   "nll_original": 817.6973266601562,
+   "nll_two_path": 817.6973266601562,
+   "nll_stock": 817.697998046875
+  },
+  {
+   "bytes": 1122,
+   "nll_canonical": 2425.031982421875,
+   "nll_original": 884.99951171875,
+   "nll_two_path": 884.99951171875,
+   "nll_stock": 884.9998779296875
+  },
+  {
+   "bytes": 1112,
+   "nll_canonical": 3012.863525390625,
+   "nll_original": 991.6627807617188,
+   "nll_two_path": 991.6627807617188,
+   "nll_stock": 991.6631469726562
+  },
+  {
+   "bytes": 635,
+   "nll_canonical": 1577.0211181640625,
+   "nll_original": 568.7869873046875,
+   "nll_two_path": 568.7869873046875,
+   "nll_stock": 568.7868041992188
+  },
+  {
+   "bytes": 1116,
+   "nll_canonical": 3211.814453125,
+   "nll_original": 877.796630859375,
+   "nll_two_path": 877.796630859375,
+   "nll_stock": 877.7926025390625
+  },
+  {
+   "bytes": 605,
+   "nll_canonical": 1369.7706298828125,
+   "nll_original": 572.9830322265625,
+   "nll_two_path": 572.9830322265625,
+   "nll_stock": 572.9830932617188
+  },
+  {
+   "bytes": 875,
+   "nll_canonical": 2115.269775390625,
+   "nll_original": 715.0570068359375,
+   "nll_two_path": 715.0570068359375,
+   "nll_stock": 715.0554809570312
+  },
+  {
+   "bytes": 746,
+   "nll_canonical": 1765.996337890625,
+   "nll_original": 584.38671875,
+   "nll_two_path": 584.38671875,
+   "nll_stock": 584.3876342773438
+  },
+  {
+   "bytes": 1129,
+   "nll_canonical": 2708.491943359375,
+   "nll_original": 959.92626953125,
+   "nll_two_path": 959.92626953125,
+   "nll_stock": 959.9265747070312
+  },
+  {
+   "bytes": 902,
+   "nll_canonical": 1861.90234375,
+   "nll_original": 607.0408935546875,
+   "nll_two_path": 607.0408935546875,
+   "nll_stock": 607.0424194335938
+  },
+  {
+   "bytes": 1097,
+   "nll_canonical": 2901.262939453125,
+   "nll_original": 1034.7137451171875,
+   "nll_two_path": 1034.7137451171875,
+   "nll_stock": 1034.7127685546875
+  },
+  {
+   "bytes": 1113,
+   "nll_canonical": 2519.805908203125,
+   "nll_original": 922.1790771484375,
+   "nll_two_path": 922.1790771484375,
+   "nll_stock": 922.1815185546875
+  },
+  {
+   "bytes": 1096,
+   "nll_canonical": 2656.10498046875,
+   "nll_original": 947.4932861328125,
+   "nll_two_path": 947.4932861328125,
+   "nll_stock": 947.4932861328125
+  },
+  {
+   "bytes": 1100,
+   "nll_canonical": 2192.3623046875,
+   "nll_original": 863.6076049804688,
+   "nll_two_path": 863.6076049804688,
+   "nll_stock": 863.6053466796875
+  },
+  {
+   "bytes": 782,
+   "nll_canonical": 1875.858642578125,
+   "nll_original": 735.639892578125,
+   "nll_two_path": 735.639892578125,
+   "nll_stock": 735.639892578125
+  },
+  {
+   "bytes": 935,
+   "nll_canonical": 2016.34423828125,
+   "nll_original": 826.6436157226562,
+   "nll_two_path": 826.6436157226562,
+   "nll_stock": 826.6432495117188
+  },
+  {
+   "bytes": 495,
+   "nll_canonical": 1204.43994140625,
+   "nll_original": 424.742431640625,
+   "nll_two_path": 424.742431640625,
+   "nll_stock": 424.7441711425781
+  },
+  {
+   "bytes": 1095,
+   "nll_canonical": 3270.599609375,
+   "nll_original": 983.6665649414062,
+   "nll_two_path": 983.6665649414062,
+   "nll_stock": 983.6647338867188
+  },
+  {
+   "bytes": 1074,
+   "nll_canonical": 2907.02783203125,
+   "nll_original": 983.3143310546875,
+   "nll_two_path": 983.3143310546875,
+   "nll_stock": 983.3115234375
+  },
+  {
+   "bytes": 725,
+   "nll_canonical": 1969.620849609375,
+   "nll_original": 761.9935913085938,
+   "nll_two_path": 761.9935913085938,
+   "nll_stock": 761.9940185546875
+  },
+  {
+   "bytes": 1129,
+   "nll_canonical": 2312.212890625,
+   "nll_original": 891.5680541992188,
+   "nll_two_path": 891.5680541992188,
+   "nll_stock": 891.568359375
+  },
+  {
+   "bytes": 846,
+   "nll_canonical": 2324.826904296875,
+   "nll_original": 808.1371459960938,
+   "nll_two_path": 808.1371459960938,
+   "nll_stock": 808.1466064453125
+  },
+  {
+   "bytes": 996,
+   "nll_canonical": 2269.923095703125,
+   "nll_original": 744.3264770507812,
+   "nll_two_path": 744.3264770507812,
+   "nll_stock": 744.3260498046875
+  },
+  {
+   "bytes": 1102,
+   "nll_canonical": 2795.417236328125,
+   "nll_original": 992.8930053710938,
+   "nll_two_path": 992.8930053710938,
+   "nll_stock": 992.890380859375
+  },
+  {
+   "bytes": 975,
+   "nll_canonical": 2414.21484375,
+   "nll_original": 788.8155517578125,
+   "nll_two_path": 788.8155517578125,
+   "nll_stock": 788.8158569335938
+  },
+  {
+   "bytes": 674,
+   "nll_canonical": 1643.075927734375,
+   "nll_original": 685.3469848632812,
+   "nll_two_path": 685.3469848632812,
+   "nll_stock": 685.34716796875
+  },
+  {
+   "bytes": 862,
+   "nll_canonical": 2092.91748046875,
+   "nll_original": 773.093994140625,
+   "nll_two_path": 773.093994140625,
+   "nll_stock": 773.0927734375
+  },
+  {
+   "bytes": 1096,
+   "nll_canonical": 3003.87353515625,
+   "nll_original": 1127.4368896484375,
+   "nll_two_path": 1127.4368896484375,
+   "nll_stock": 1127.4361572265625
+  },
+  {
+   "bytes": 1088,
+   "nll_canonical": 2443.36669921875,
+   "nll_original": 778.04833984375,
+   "nll_two_path": 778.04833984375,
+   "nll_stock": 778.0477294921875
+  },
+  {
+   "bytes": 841,
+   "nll_canonical": 2483.774658203125,
+   "nll_original": 976.4881591796875,
+   "nll_two_path": 976.4881591796875,
+   "nll_stock": 976.48681640625
+  },
+  {
+   "bytes": 485,
+   "nll_canonical": 1278.51220703125,
+   "nll_original": 501.07720947265625,
+   "nll_two_path": 501.07720947265625,
+   "nll_stock": 501.0748596191406
+  },
+  {
+   "bytes": 1096,
+   "nll_canonical": 2907.429443359375,
+   "nll_original": 1095.6854248046875,
+   "nll_two_path": 1095.6854248046875,
+   "nll_stock": 1095.6842041015625
+  },
+  {
+   "bytes": 815,
+   "nll_canonical": 2382.873046875,
+   "nll_original": 613.6774291992188,
+   "nll_two_path": 613.6774291992188,
+   "nll_stock": 613.677490234375
+  },
+  {
+   "bytes": 1015,
+   "nll_canonical": 2567.3193359375,
+   "nll_original": 975.025634765625,
+   "nll_two_path": 975.025634765625,
+   "nll_stock": 975.0264892578125
+  },
+  {
+   "bytes": 816,
+   "nll_canonical": 2096.238525390625,
+   "nll_original": 776.3662719726562,
+   "nll_two_path": 776.3662719726562,
+   "nll_stock": 776.366455078125
+  },
+  {
+   "bytes": 978,
+   "nll_canonical": 2532.728759765625,
+   "nll_original": 844.6212158203125,
+   "nll_two_path": 844.6212158203125,
+   "nll_stock": 844.6187744140625
+  },
+  {
+   "bytes": 772,
+   "nll_canonical": 2388.4248046875,
+   "nll_original": 813.3763427734375,
+   "nll_two_path": 813.3763427734375,
+   "nll_stock": 813.3753051757812
+  },
+  {
+   "bytes": 811,
+   "nll_canonical": 2251.2783203125,
+   "nll_original": 727.9158325195312,
+   "nll_two_path": 727.9158325195312,
+   "nll_stock": 727.9133911132812
+  },
+  {
+   "bytes": 643,
+   "nll_canonical": 1638.0457763671875,
+   "nll_original": 533.8626708984375,
+   "nll_two_path": 533.8626708984375,
+   "nll_stock": 533.8624877929688
+  },
+  {
+   "bytes": 711,
+   "nll_canonical": 1929.162353515625,
+   "nll_original": 638.30419921875,
+   "nll_two_path": 638.30419921875,
+   "nll_stock": 638.3031005859375
+  },
+  {
+   "bytes": 1106,
+   "nll_canonical": 2486.73974609375,
+   "nll_original": 860.6820068359375,
+   "nll_two_path": 860.6820068359375,
+   "nll_stock": 860.6795043945312
+  },
+  {
+   "bytes": 432,
+   "nll_canonical": 1194.833740234375,
+   "nll_original": 345.9024658203125,
+   "nll_two_path": 345.9024658203125,
+   "nll_stock": 345.9020690917969
+  },
+  {
+   "bytes": 817,
+   "nll_canonical": 2046.4261474609375,
+   "nll_original": 724.17041015625,
+   "nll_two_path": 724.17041015625,
+   "nll_stock": 724.1705932617188
+  },
+  {
+   "bytes": 761,
+   "nll_canonical": 2131.1513671875,
+   "nll_original": 730.4740600585938,
+   "nll_two_path": 730.4740600585938,
+   "nll_stock": 730.4746704101562
+  },
+  {
+   "bytes": 1102,
+   "nll_canonical": 3089.859375,
+   "nll_original": 1083.2569580078125,
+   "nll_two_path": 1083.2569580078125,
+   "nll_stock": 1083.256591796875
+  },
+  {
+   "bytes": 881,
+   "nll_canonical": 2360.57275390625,
+   "nll_original": 840.5311889648438,
+   "nll_two_path": 840.5311889648438,
+   "nll_stock": 840.527099609375
+  },
+  {
+   "bytes": 991,
+   "nll_canonical": 1978.82080078125,
+   "nll_original": 743.4080810546875,
+   "nll_two_path": 743.4080810546875,
+   "nll_stock": 743.4109497070312
+  },
+  {
+   "bytes": 1041,
+   "nll_canonical": 2779.552734375,
+   "nll_original": 892.2089233398438,
+   "nll_two_path": 892.2089233398438,
+   "nll_stock": 892.2045288085938
+  },
+  {
+   "bytes": 799,
+   "nll_canonical": 1756.718017578125,
+   "nll_original": 573.9030151367188,
+   "nll_two_path": 573.9030151367188,
+   "nll_stock": 573.902099609375
+  },
+  {
+   "bytes": 715,
+   "nll_canonical": 1607.061279296875,
+   "nll_original": 549.1683349609375,
+   "nll_two_path": 549.1683349609375,
+   "nll_stock": 549.1696166992188
+  },
+  {
+   "bytes": 809,
+   "nll_canonical": 2152.188720703125,
+   "nll_original": 730.0238037109375,
+   "nll_two_path": 730.0238037109375,
+   "nll_stock": 730.0242919921875
+  }
+ ]
+}

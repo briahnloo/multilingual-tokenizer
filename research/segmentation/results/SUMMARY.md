@@ -22,6 +22,10 @@ bpb = bits per byte. *Two-path* = log(p canonical + p original), a lower bound o
 | `E11_mass_hye_Armn_firstpiece_init.json` | hye_Armn | first | initialization, 40 passages | 1.822 | 5.147 | 1.822 | 1.261 | 0.0004 | 98.8% | +16.2% |
 | `E11_mass_tam_Taml_firstpiece_init.json` | tam_Taml | first | initialization, 40 passages | 1.130 | 2.742 | 1.130 | 0.854 | 0.0020 | 97.1% | +11.3% |
 | `E11_mass_tel_Telu_firstpiece_init.json` | tel_Telu | first | initialization, 40 passages | 1.512 | 3.861 | 1.512 | 0.957 | 0.0022 | 97.1% | +13.2% |
+| `E15_mass_hye_distilled_120p.json` | hye_Armn | hewitt | distilled (E14), 120 passages | 3.476 | 1.252 | 1.252 | 1.252 | 0.0176 | 0.0% | -81.8% |
+| `E15_mass_hye_tied_init_120p.json` | hye_Armn | tied | initialization, 120 passages | 1.806 | 3.159 | 1.806 | 1.252 | 0.0018 | 96.9% | +15.6% |
+| `E15_mass_hye_tied_trained205k_120p.json` | hye_Armn | tied | trained, 205K tokens, 120 passages | 1.490 | 1.649 | 1.483 | 1.252 | 0.0248 | 67.2% | -10.6% |
+| `E15_mass_hye_untied_trained205k_120p.json` | hye_Armn | hewitt | trained, 205K tokens, 120 passages | 1.609 | 1.348 | 1.348 | 1.252 | 0.0168 | 68.7% | -9.8% |
 
 ## Belebele by answer letter (Armenian, first 200 questions)
 
@@ -45,6 +49,17 @@ bpb = bits per byte. *Two-path* = log(p canonical + p original), a lower bound o
 | hye_stage1_new_lr1e-3 | 27.0% | 53.2% | 44.6% | 25.9% | 0.044 |
 | hye_stage1_new_lr1e-4 | 26.8% | 67.6% | 44.4% | 25.7% | 0.058 |
 | stock | 31.1% | 41.9% | 31.2% | 29.2% | 1.000 |
+
+## Gap to stock with 95% bootstrap intervals over passages
+
+Each cell: bpb of the arm minus stock bpb on the same passages [2.5%, 97.5%], 2,000 resamples of passages.
+
+| File | Passages | Canonical − stock | Original path − stock | Two-path − stock |
+| --- | --- | --- | --- | --- |
+| `E15_mass_hye_distilled_120p.json` | 120 | +2.225 [+2.167, +2.282] | +0.000 [-0.000, +0.000] | +0.000 [-0.000, +0.000] |
+| `E15_mass_hye_tied_init_120p.json` | 120 | +0.554 [+0.524, +0.587] | +1.907 [+1.879, +1.936] | +0.554 [+0.524, +0.587] |
+| `E15_mass_hye_tied_trained205k_120p.json` | 120 | +0.238 [+0.221, +0.256] | +0.398 [+0.391, +0.404] | +0.231 [+0.215, +0.246] |
+| `E15_mass_hye_untied_trained205k_120p.json` | 120 | +0.357 [+0.336, +0.379] | +0.097 [+0.091, +0.103] | +0.096 [+0.091, +0.102] |
 
 ## Hidden-state probe: extended model vs stock at the same text position (E13)
 
