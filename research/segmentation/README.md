@@ -18,6 +18,8 @@ the extended tokenizers are rebuilt from the committed `merges.json` files with
    also a valid path. How much does scoring only the canonical path change bits per byte?
 4. **Scoring artifacts.** Do extended models pick Belebele answers by length, and does an
    answer-letter format remove the tokenizer from the score?
+5. **Input side.** Where, layer by layer, does the extended model stop reading text the way stock
+   does, and can new input rows be trained to make it read like stock again?
 
 ## Findings so far (see `results/SUMMARY.md` for every number)
 
@@ -44,8 +46,12 @@ the extended tokenizers are rebuilt from the committed `merges.json` files with
 | `src/segmentation_mass.py` | Bits per byte on canonical, original and two-path scoring; where probability goes |
 | `src/train_newrows.py` | Stage 1, new rows only, the repo recipe scaled to CPU; tied or untied |
 | `src/belebele_letter.py` | Belebele scored by answer letter (A to D) |
+| `src/align.py` | Byte offsets and shared token boundaries between two segmentations |
+| `src/hidden_probe.py` | E13: hidden states and next-token distributions, extended vs stock, at the same text |
+| `src/distill_inputrows.py` | E14: new input rows trained by KL to stock at shared boundaries |
 | `src/length_bias.py` | Length bias in the team's committed Belebele predictions |
 | `src/make_summary.py` | Regenerates `results/SUMMARY.md` from the JSON files |
+| `src/make_figures.py` | Paper-style figures in `figures/` from the result files |
 | `results/E*.json` | One file per experiment (see the index below) |
 | `results/SUMMARY.md` | Every number in one place, generated |
 | `logs/` | Training logs |
@@ -65,6 +71,9 @@ the extended tokenizers are rebuilt from the committed `merges.json` files with
 | E10 | Untied (Hewitt) at initialization | All four languages | `E10_mass_<lang>_untied_init.json` |
 | E11 | First-piece output rows at initialization | All four languages | `E11_mass_<lang>_firstpiece_init.json` |
 | E12 | Answer-letter Belebele | Armenian, first 200 questions: stock, tied trained, untied trained | `E12_letter_hye_*.json` |
+| E13 | Hidden-state probe | Armenian, 40 passages + 100 letter prompts: initialization, tied trained, untied trained | `E13_probe_hye_*.json` |
+| E14 | Distilled input rows | 200 steps x 4 chunks of ~800 characters, lr 1e-3, KL to stock; Hewitt output rows frozen | `E14_train_distilled_config.json`, `E14_letter_hye_distilled.json`, `E14_probe_hye_distilled.json` |
+| E15 | 120-passage reruns with bootstrap intervals | Distilled, tied init, tied trained, untied trained | `E15_mass_hye_*_120p.json` |
 | R2 | First pilot (Dec 30) | Superseded by E07 and E08; kept for provenance | `round2_pilot/` |
 
 ## Reproduce
@@ -80,7 +89,15 @@ python src/make_summary.py
 Trained rows (`*.pt`, about 16 MB each) are not committed; each result file records the rows it
 scored and the training configs are in `results/`.
 
+## Related work this builds on
+
+- Hewitt (2021), [Initializing new word embeddings for pretrained language models](https://nlp.stanford.edu/~johnhew/vocab-expansion.html): average-of-output-rows start (E10).
+- Linder (2025), KTH master's thesis, [arXiv 2508.15807](https://arxiv.org/abs/2508.15807): first-piece head rows (E11) and KL self-distillation of new input rows at aligned positions for code tokens in a 7B model; E14 applies that input step to 4,096 Armenian tokens in a tied 0.6B model.
+- Dobler et al. (2025), AweDist, [arXiv 2505.20133](https://arxiv.org/abs/2505.20133): new input rows distilled from hidden states of the original pieces.
+- Kaplan et al. (ICLR 2025), [From Tokens to Words](https://arxiv.org/abs/2410.05864), and Mehta et al. (2026), [Defragmenting Language Models](https://arxiv.org/abs/2604.16656): models assemble multi-token words in early layers ("detokenization"), which motivates the layer-wise probe (E13).
+- Smith et al. (2026), [arXiv 2607.15232](https://arxiv.org/abs/2607.15232), and Joshi et al. (2026), [arXiv 2608.03494](https://arxiv.org/abs/2608.03494): in-place tokenizer expansion and output-row initialization.
+
 ## Limits
 
-One seed, 40 passages per language, CPU training at about a tenth of the paper's 2M-token
+One seed, 40 passages per language (120 for the E15 reruns), CPU training at about a tenth of the paper's 2M-token
 Stage 1 budget. Results are a pilot for the full-budget GPU runs, not a replacement for them.
